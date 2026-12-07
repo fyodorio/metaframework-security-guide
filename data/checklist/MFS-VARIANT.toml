@@ -22,7 +22,7 @@ asvs = ["8.3.1"]
 wstg = ["WSTG-ATHZ-02"]
 cwe = [863]
 owasp = ["API5:2023"]
-evidence = ["CVE-2025-29927", "CVE-2026-44575", "CVE-2026-44573", "GHSA-2fxj-c3j7-rr69"]
+evidence = ["CVE-2025-29927", "CVE-2026-44575", "CVE-2026-44573", "GHSA-2fxj-c3j7-rr69", "GHSA-jxc9-w3j6-pwp2"]
 
 [[item]]
 id = "MFS-VARIANT-02"
@@ -43,7 +43,7 @@ asvs = ["1.5.3", "8.3.1"]
 wstg = ["WSTG-ATHZ-02", "WSTG-CONF-11"]
 cwe = [178, 436, 863]
 owasp = []
-evidence = ["CVE-2026-53721", "CVE-2026-71315", "CVE-2026-114131", "CVE-2025-64765", "CVE-2025-66202", "CVE-2026-59731", "CVE-2026-84376", "GHSA-rhhp-7488-3qwf"]
+evidence = ["CVE-2026-53721", "CVE-2026-71315", "CVE-2026-114131", "CVE-2025-64765", "CVE-2025-66202", "CVE-2026-59731", "GHSA-3285-4h5r-3q5x", "CVE-2026-84376", "GHSA-rhhp-7488-3qwf", "GHSA-vrh2-cfcx-c3fg"]
 
 [[item]]
 id = "MFS-VARIANT-03"

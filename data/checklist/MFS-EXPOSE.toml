@@ -1,0 +1,109 @@
+# Verification checklist source for one risk area.
+# Edit this file, then run `python3 scripts/build-docs.py` to regenerate checklist.md.
+# Field reference: data/README.md
+
+area = "MFS-EXPOSE"
+
+[[item]]
+id = "MFS-EXPOSE-01"
+title = "Values passed to the client are explicit view models"
+verify = """
+Every value a server component, loader, page data function, server island, or server function hands to the \
+client is built from an explicit list of the fields that principal may read. No database record, ORM entity, \
+session object, or upstream API response is passed through whole, and the serialized payload — not the rendered \
+page — is what the review inspects.
+"""
+why = """
+The framework serializes whatever crosses from server to client code into the page or a data payload, whether or \
+not a component displays it. A field the UI never renders is still published to anyone who reads the payload.
+"""
+applies_to = ["server components", "loaders and page data functions", "server islands", "server functions and actions"]
+checked_by = ["static", "manual"]
+asvs = ["15.3.1", "14.2.6"]
+wstg = []
+cwe = [201]
+owasp = ["API3:2023"]
+evidence = []
+
+[[item]]
+id = "MFS-EXPOSE-02"
+title = "Secrets cannot reach the client bundle"
+verify = """
+Modules that read secrets or private environment variables are marked server-only with the framework's \
+mechanism, and the build fails if client code imports them. Every production build's client output — bundles, \
+inlined environment variables, prerendered HTML, and published source maps — is searched for the names and \
+values of known secrets, and public environment-variable prefixes are used only for values that are safe to publish.
+"""
+why = """
+Server and client code share files, imports, and types, and the bundler decides where each module lands. The \
+framework's own guard against server-only imports has failed, so the check belongs on the build output rather than \
+on the convention alone.
+"""
+applies_to = ["environment variables", "shared modules", "bundlers"]
+checked_by = ["static", "config"]
+asvs = ["13.3.1"]
+wstg = []
+cwe = [200, 522]
+owasp = []
+evidence = ["CVE-2026-128118"]
+
+[[item]]
+id = "MFS-EXPOSE-03"
+title = "The server-rendering error path serializes a generic error"
+verify = """
+An unexpected error thrown during server rendering, in a loader, or in a server function reaches the client — in \
+the HTML, the serialized page data, or a data or RSC response — as a generic message, with no stack trace, \
+upstream URL, query string, or upstream response body. The test forces an upstream failure and reads the \
+serialized payload, not the rendered error page.
+"""
+why = """
+Frameworks serialize the error itself into the page payload, separately from the error page the application \
+customizes, so a correct custom error page proves nothing about what the payload carries.
+"""
+applies_to = ["server rendering", "loaders and page data functions", "server functions and actions", "error pages"]
+checked_by = ["runtime"]
+asvs = ["16.5.1"]
+wstg = ["WSTG-ERRH-01"]
+cwe = [209]
+owasp = []
+evidence = ["CVE-2026-128075"]
+
+[[item]]
+id = "MFS-EXPOSE-04"
+title = "Production builds publish no server source"
+verify = """
+The production deployment serves no server source, server source maps, server-function bodies, or build \
+metadata. Client source maps are published only by deliberate decision. The framework version is within the \
+patched range for its source-disclosure advisories.
+"""
+why = """
+A build option or a framework transport has published server code without any application code doing so, and \
+server and client source live side by side in one project.
+"""
+applies_to = ["build configuration", "server functions and actions", "deployment artifacts"]
+checked_by = ["config", "runtime"]
+asvs = ["13.4.2", "13.4.7"]
+wstg = []
+cwe = [497]
+owasp = []
+evidence = ["CVE-2024-56159", "CVE-2025-55183"]
+
+[[item]]
+id = "MFS-EXPOSE-05"
+title = "Framework response headers carry no protected values"
+verify = """
+Responses from every runtime in use — Node, edge, and serverless — are inspected for headers the framework or \
+adapter adds. None repeats a cookie, token, or other value the application protects, and cookies marked \
+`HttpOnly` reach the browser only in `Set-Cookie`.
+"""
+why = """
+Frameworks pass values between middleware and rendering through internal response headers. When one of those \
+leaves the server, it can undo a protection the application set correctly, such as `HttpOnly`.
+"""
+applies_to = ["middleware and proxies", "edge runtimes", "deployment adapters"]
+checked_by = ["runtime"]
+asvs = ["3.3.4"]
+wstg = []
+cwe = [200]
+owasp = []
+evidence = ["CVE-2026-119346"]

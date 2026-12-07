@@ -66,7 +66,7 @@ Monthly, or after any framework security release the project intends to cite:
 Per release cycle, additionally:
 
 1. Re-read the risk area pages for evidence that has become redundant. Advisory lists are representative, not exhaustive; an entry that no longer illustrates anything the page does not already establish should be moved to the references catalog.
-2. Confirm CWE mappings still match the evidence cited beneath them, and that each checklist item's ASVS and WSTG references still resolve in the versions it names. When a new ASVS release appears, re-map the checklist deliberately rather than renaming identifiers in place.
+2. Confirm CWE mappings still match the evidence cited beneath them, and that each checklist item's ASVS and WSTG references still resolve in the versions it names. When a new ASVS release appears, re-map the checklist deliberately rather than renaming identifiers in place. WSTG references follow its master branch, which renumbers tests: confirm each identifier against the identifier table in its file, not only that the link resolves. In December 2026, `WSTG-INJT-16` changed from Host Header Injection to Server-Side Request Forgery, so an unchanged identifier silently pointed at a different test.
 3. Record what was reviewed and what changed, per the release criteria in the [roadmap](roadmap.md).
 
 ## Sources to watch

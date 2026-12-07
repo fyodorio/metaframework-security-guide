@@ -2,7 +2,8 @@
 # The mapping page and each risk area page's "Related guidance" section are generated
 # from this file by `python3 scripts/build-docs.py`. Field reference: data/README.md
 #
-# Identifiers checked against their sources on 2026-11-23:
+# Identifiers checked against their sources on 2026-11-23; WSTG re-checked on 2026-12-07,
+# after master renumbered its injection and client-side tests:
 #   Top 10:2025        github.com/OWASP/Top10, 2025/docs/en
 #   API Security 2023  owasp.org/API-Security/editions/2023
 #   Client-Side        candidate list, github.com/OWASP/www-project-top-10-client-side-security-risks
@@ -45,7 +46,7 @@ top10 = ["A01", "A02"]
 api = ["API3"]
 clientside = [7, 10]
 cicd = []
-asvs = ["3.3.4", "13.3.1", "13.4.2", "14.2.6", "15.3.1", "16.5.1"]
+asvs = ["3.3.4", "13.3.1", "13.4.2", "13.4.7", "14.2.6", "15.3.1", "16.5.1"]
 wstg = ["WSTG-ERRH-01"]
 cwe = [200, 201, 209, 497, 522, 213]
 
@@ -58,8 +59,8 @@ top10 = ["A05"]
 api = []
 clientside = [2, 9]
 cicd = []
-asvs = ["1.2.1", "1.2.2", "1.2.3", "1.3.1", "1.3.5", "1.3.7", "3.2.2", "3.2.3", "3.4.3", "3.7.2"]
-wstg = ["WSTG-INJT-01", "WSTG-INJT-02", "WSTG-CLNT-01", "WSTG-CLNT-04", "WSTG-CLNT-15"]
+asvs = ["1.2.1", "1.2.2", "1.2.3", "1.3.1", "1.3.3", "1.3.5", "1.3.7", "3.2.2", "3.2.3", "3.4.3", "3.7.2"]
+wstg = ["WSTG-CLNT-01", "WSTG-CLNT-04", "WSTG-CLNT-15", "WSTG-CONF-10"]
 cwe = [79, 94, 116, 601, 1336]
 
 [[area]]
@@ -72,7 +73,7 @@ api = ["API8"]
 clientside = []
 cicd = []
 asvs = ["14.2.2", "14.2.5", "14.3.2", "15.3.6", "15.4.1", "15.4.2"]
-wstg = ["WSTG-CONF-14"]
+wstg = ["WSTG-CONF-14", "WSTG-INJT-19"]
 cwe = [524, 525, 362, 488, 1321]
 
 [[area]]
@@ -85,7 +86,7 @@ api = ["API7"]
 clientside = []
 cicd = []
 asvs = ["1.3.6", "3.7.2", "4.1.3", "13.2.4", "13.2.5", "15.3.2"]
-wstg = ["WSTG-INJT-16", "WSTG-INJT-18", "WSTG-CLNT-04"]
+wstg = ["WSTG-INJT-14", "WSTG-INJT-16", "WSTG-INJT-21", "WSTG-CLNT-04", "WSTG-CLNT-19"]
 cwe = [918, 601, 441, 20]
 
 [[area]]
@@ -98,5 +99,5 @@ api = []
 clientside = [4]
 cicd = ["CICD-SEC-03", "CICD-SEC-04", "CICD-SEC-09"]
 asvs = ["13.3.1", "13.4.2", "15.1.1", "15.1.2", "15.2.1", "15.2.3", "15.2.4"]
-wstg = ["WSTG-CONF-02"]
+wstg = ["WSTG-CONF-02", "WSTG-CONF-07", "WSTG-CLNT-19"]
 cwe = [489, 506, 494, 829, 1104, 552, 306, 215, 290]

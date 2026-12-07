@@ -29,7 +29,7 @@ Topics that fail the test — generic injection, authentication and sessions, lo
 The guide has three layers:
 
 - **Risk area pages** explain each area: where the metaframework hides it, its failure modes, prevention and verification priorities, CWE mappings, and representative advisory evidence.
-- **The [verification checklist](checklist.md)** turns those pages into review items, each mapped to ASVS 5.0 requirements, WSTG tests, CWEs, and evidence, and tagged with how it can be checked: static analysis, configuration review, runtime testing, or manual review. `MFS-ENTRY` and `MFS-VARIANT` are complete as pilots; the other areas follow.
+- **The [verification checklist](checklist.md)** turns those pages into review items, each mapped to ASVS 5.0 requirements, WSTG tests, CWEs, and evidence, and tagged with how it can be checked: static analysis, configuration review, runtime testing, or manual review. Every area has items; `MFS-ENTRY` and `MFS-VARIANT` were written first, as the pattern for the rest.
 - **The [evidence ledger](data/evidence.toml)** assigns every advisory cited anywhere in the guide to one primary area. A build check fails if a cited advisory is missing from it, so nothing in the evidence base goes unclassified silently.
 
 ## Risk areas

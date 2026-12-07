@@ -108,23 +108,28 @@ CICD = {
     "CICD-SEC-10": ("Insufficient Logging and Visibility", "CICD-SEC-10-Insufficient-Logging-And-Visibility"),
 }
 # WSTG test ids used by this guide: (name, file in github.com/OWASP/wstg master/document/).
-# Add an entry, checked against the file's own identifier, before citing a new test.
+# Add an entry, checked against the file's own identifier and heading, before citing a new test.
+# Master renumbers tests: in December 2026 the XSS tests moved to WSTG-CLNT-01 and WSTG-INJT-01,
+# -02, -16 and -18 were reassigned, so re-check every id here, not only the links, each release.
 WSTG = {
-    "WSTG-ATHZ-02": ("Testing for Bypassing Authorization Schema", "09-Authorization/02-Bypassing_Authorization_Schema.md"),
-    "WSTG-ATHZ-03": ("Testing for Privilege Escalation", "09-Authorization/03-Privilege_Escalation.md"),
-    "WSTG-ATHZ-04": ("Testing for Insecure Direct Object References", "09-Authorization/04-Insecure_Direct_Object_References.md"),
-    "WSTG-CLNT-01": ("Testing for DOM-Based Cross Site Scripting", "15-Client-side/01-DOM-based_Cross_Site_Scripting.md"),
-    "WSTG-CLNT-04": ("Testing for Client-side URL Redirect", "15-Client-side/04-Client-side_URL_Redirect.md"),
-    "WSTG-CLNT-15": ("Testing for DOM Clobbering", "15-Client-side/15-DOM_Clobbering.md"),
-    "WSTG-CONF-02": ("Test Application Platform Configuration", "06-Configuration_and_Deployment_Management/02-Application_Platform_Configuration.md"),
-    "WSTG-CONF-11": ("Test for Path Confusion", "06-Configuration_and_Deployment_Management/11-Path_Confusion.md"),
-    "WSTG-CONF-14": ("Test for Web Cache Poisoning", "06-Configuration_and_Deployment_Management/14-Web_Cache_Poisoning.md"),
-    "WSTG-ERRH-01": ("Testing for Improper Error Handling", "12-Error_Handling/01-Improper_Error_Handling.md"),
-    "WSTG-INJT-01": ("Testing for Reflected Cross Site Scripting", "11-Injection/01-Reflected_Cross_Site_Scripting.md"),
-    "WSTG-INJT-02": ("Testing for Stored Cross Site Scripting", "11-Injection/02-Stored_Cross_Site_Scripting.md"),
-    "WSTG-INJT-16": ("Testing for Host Header Injection", "11-Injection/16-Host_Header_Injection.md"),
-    "WSTG-INJT-18": ("Testing for Server-Side Request Forgery", "11-Injection/18-Server-Side_Request_Forgery.md"),
-    "WSTG-SESS-05": ("Testing for Cross Site Request Forgery", "10-Session_Management/05-Cross_Site_Request_Forgery.md"),
+    "WSTG-ATHZ-02": ("Bypassing Authorization Schema", "09-Authorization/02-Bypassing_Authorization_Schema.md"),
+    "WSTG-ATHZ-03": ("Privilege Escalation", "09-Authorization/03-Privilege_Escalation.md"),
+    "WSTG-ATHZ-04": ("Insecure Direct Object References", "09-Authorization/04-Insecure_Direct_Object_References.md"),
+    "WSTG-CLNT-01": ("Cross Site Scripting", "15-Client-side/01-Cross_Site_Scripting.md"),
+    "WSTG-CLNT-04": ("Client-side URL Redirect", "15-Client-side/04-Client-side_URL_Redirect.md"),
+    "WSTG-CLNT-15": ("DOM Clobbering", "15-Client-side/15-DOM_Clobbering.md"),
+    "WSTG-CLNT-19": ("DNS Rebinding", "15-Client-side/19-DNS_Rebinding.md"),
+    "WSTG-CONF-02": ("Application Platform Configuration", "06-Configuration_and_Deployment_Management/02-Application_Platform_Configuration.md"),
+    "WSTG-CONF-07": ("File Permissions", "06-Configuration_and_Deployment_Management/07-File_Permissions.md"),
+    "WSTG-CONF-10": ("Content Security Policy", "06-Configuration_and_Deployment_Management/10-Content_Security_Policy.md"),
+    "WSTG-CONF-11": ("Path Confusion", "06-Configuration_and_Deployment_Management/11-Path_Confusion.md"),
+    "WSTG-CONF-14": ("Web Cache Poisoning", "06-Configuration_and_Deployment_Management/14-Web_Cache_Poisoning.md"),
+    "WSTG-ERRH-01": ("Improper Error Handling", "12-Error_Handling/01-Improper_Error_Handling.md"),
+    "WSTG-INJT-14": ("Host Header Injection", "11-Injection/14-Host_Header_Injection.md"),
+    "WSTG-INJT-16": ("Server-Side Request Forgery", "11-Injection/16-Server-Side_Request_Forgery.md"),
+    "WSTG-INJT-19": ("Prototype Pollution", "11-Injection/19-Prototype_Pollution.md"),
+    "WSTG-INJT-21": ("Server-side URL Redirect", "11-Injection/21-Server-side_URL_Redirect.md"),
+    "WSTG-SESS-05": ("Cross Site Request Forgery", "10-Session_Management/05-Cross_Site_Request_Forgery.md"),
 }
 ASVS_VERSION = "5.0.0"
 ASVS_TAG = "v5.0.0_release"
