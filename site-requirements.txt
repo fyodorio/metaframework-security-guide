@@ -1,0 +1,4 @@
+# Site generator for the GitHub Pages build (.github/workflows/site.yml) and
+# local previews. Pinned to a version known to build the site; bump it
+# deliberately and check the build before merging.
+zensical==0.1.5

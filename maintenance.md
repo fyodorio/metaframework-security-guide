@@ -53,6 +53,21 @@ python3 scripts/build-docs.py --json    # all areas, checklist items, and ledger
 
 It fails when an advisory is linked in any document but missing from the [evidence ledger](data/evidence.toml), when a ledger entry is no longer linked anywhere, when one advisory is linked to two different URLs, when an area, mapping, or checklist identifier is malformed, and when a checklist item cites evidence the ledger assigns to a different area. The first of these keeps the ledger complete with respect to what the guide cites: no advisory can be cited without being classified. It says nothing about advisories the guide has not yet reviewed; the monthly sweep below covers those.
 
+## The website
+
+The guide is also published as a static website, built from these same Markdown files by [`.github/workflows/site.yml`](.github/workflows/site.yml) on every push to `main`; pull requests build it without publishing. Nothing about the documents changes for the site. `scripts/build-site.py` copies the pages into `.site-src/`, points links to data and license files at GitHub, gives each heading the same anchor GitHub does, and fails on a link to a missing file or heading. [`mkdocs.yml`](mkdocs.yml) holds the navigation and theme; a new page must be added to its `nav`.
+
+To preview it locally, install the generator pinned in [`site-requirements.txt`](site-requirements.txt) into a virtual environment once, then stage and serve:
+
+```bash
+uv venv && uv pip install -r site-requirements.txt   # once; or python3 -m venv .venv && .venv/bin/pip install -r site-requirements.txt
+python3 scripts/build-site.py && .venv/bin/zensical serve --open
+```
+
+The preview is at `http://localhost:8000/metaframework-security-guide/`, the same path as the published site. It reloads when the staged copy changes, not the sources: after editing a page, run `scripts/build-site.py` again. `.venv/`, `.site-src/`, and the built `site/` are not committed.
+
+The site loads no third-party fonts, scripts, or analytics. `site_url` in `mkdocs.yml` must match where the site is published, because the 404 page links from it; change it when the site moves.
+
 ## Cadence
 
 Monthly, or after any framework security release the project intends to cite:
