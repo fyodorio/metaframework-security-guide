@@ -1,0 +1,193 @@
+# Verification checklist source for one risk area.
+# Edit this file, then run `python3 scripts/build-docs.py` to regenerate checklist.md.
+# Field reference: data/README.md
+
+area = "MFS-TOOLCHAIN"
+
+[[item]]
+id = "MFS-TOOLCHAIN-01"
+title = "Development and preview servers are reachable only by the developer"
+verify = """
+Development and preview servers bind to loopback in project scripts, containers, and remote development \
+environments. Any exposure beyond that — `--host`, a published port, a tunnel — is deliberate, temporary, and \
+authenticated, and a preview server never serves production traffic.
+"""
+why = """
+An exposed development server serves source, environment, and secrets by design, some frameworks bind all \
+interfaces by default, and at least one framework now declares file reads through an exposed development server \
+outside its security policy.
+"""
+applies_to = ["development servers", "preview servers", "containers and remote development"]
+checked_by = ["config"]
+asvs = ["13.4.2", "15.2.3"]
+wstg = ["WSTG-CONF-02"]
+cwe = [552, 489]
+owasp = []
+evidence = ["CVE-2026-106106", "CVE-2026-128070", "GHSA-h5xj-x893-p5f7", "CVE-2026-114063"]
+
+[[item]]
+id = "MFS-TOOLCHAIN-02"
+title = "Development control channels authenticate the peer, not request headers"
+verify = """
+Devtools RPC, hot-reload sockets, inspectors, image tools, and AI-agent endpoints of the development server \
+reject requests from other origins and from DNS-rebound hostnames. Any "local only" decision rests on the \
+connecting peer address or a per-session token, not on `Origin`, `Referer`, `Sec-Fetch-Site`, or `Host`. Tested \
+from a page on another origin, and from a rebinding hostname, while the development server runs.
+"""
+why = """
+Development servers add control endpoints that can run commands, write files, or describe the project, and \
+frameworks have guarded them with header checks that a non-browser client omits and a rebound hostname satisfies.
+"""
+applies_to = ["development servers", "devtools", "AI-agent endpoints"]
+checked_by = ["runtime"]
+asvs = ["13.4.2"]
+wstg = ["WSTG-CLNT-19"]
+cwe = [306, 290]
+owasp = []
+evidence = ["CVE-2026-71319", "CVE-2026-72744", "CVE-2026-128072", "CVE-2026-94486", "GHSA-jwmj-4f62-cfw5", "GHSA-pm8x-mx56-g395"]
+
+[[item]]
+id = "MFS-TOOLCHAIN-03"
+title = "Development environments hold no production secrets"
+verify = """
+Environment files, runtime configuration, and credentials available to development and local build runs are \
+scoped to development resources, and production secrets are supplied only at production runtime. Stale build \
+output is removed before the development server starts, and development artifacts written to disk, such as TLS \
+keys and caches, are readable only by the developer.
+"""
+why = """
+Development servers have served bundles with private runtime configuration and session secrets inlined, earlier \
+production output from the same project, and arbitrary files through plugin module ids, so any secret present in \
+the project directory should be assumed readable.
+"""
+applies_to = ["development servers", "environment files", "runtime configuration", "build output"]
+checked_by = ["config", "manual"]
+asvs = ["13.3.1"]
+wstg = ["WSTG-CONF-07"]
+cwe = [215, 552]
+owasp = []
+evidence = ["CVE-2026-119199", "CVE-2026-119201", "GHSA-h5xj-x893-p5f7", "GHSA-xr56-2g8v-jrj8", "CVE-2026-106105"]
+
+[[item]]
+id = "MFS-TOOLCHAIN-04"
+title = "Production artifacts contain no development behavior"
+verify = """
+The production artifact for each deployment target is inspected. It contains no devtools, test or debug routes, \
+test-mode handlers, verbose error pages, or development file routes, and the deployed server starts in \
+production mode.
+"""
+why = """
+Development behavior is a mode of the same framework and build, switched by configuration and environment, so it \
+can ship without any code change.
+"""
+applies_to = ["build configuration", "deployment artifacts"]
+checked_by = ["config", "runtime"]
+asvs = ["15.2.3", "13.4.2"]
+wstg = ["WSTG-CONF-02"]
+cwe = [489]
+owasp = []
+evidence = ["CVE-2024-34344"]
+
+[[item]]
+id = "MFS-TOOLCHAIN-05"
+title = "Build steps and generated deployment configuration are reviewed as code"
+verify = """
+Build plugins, adapters, and framework commands run in CI with pinned versions and least-privilege credentials. \
+No build step resolves a package outside the lockfile or places repository metadata in a shell command, and \
+generated deployment configuration — redirect files, route manifests, server middleware — is reviewed and \
+compared between builds like source.
+"""
+why = """
+The framework's build executes commands on developer machines and CI runners and writes the hosting platform's \
+routing. Framework build steps have injected commands from repository metadata, fetched an unpinned registry \
+package, and written crawled paths into deployment rules.
+"""
+applies_to = ["build plugins", "deployment adapters", "CI runners"]
+checked_by = ["static", "config"]
+asvs = ["15.2.4"]
+wstg = []
+cwe = [829, 494]
+owasp = []
+evidence = ["CVE-2026-16492", "GHSA-4g84-qfwg-r9wx", "CVE-2026-128122", "CVE-2026-128121"]
+
+[[item]]
+id = "MFS-TOOLCHAIN-06"
+title = "The inventory includes components the framework vendors or inherits"
+verify = """
+The component inventory for the application names the native libraries and vendored code that the framework's \
+features in use reach — image processing, serializers, compilers — and not only the packages in the lockfile. \
+Default framework features that pull in a risky component and are not needed are disabled.
+"""
+why = """
+A vendored deserializer and native image libraries inside prebuilt binaries have carried critical defects into \
+framework applications without appearing in an inventory keyed to package names.
+"""
+applies_to = ["framework dependencies", "native libraries", "vendored code", "image optimization"]
+checked_by = ["static", "manual"]
+asvs = ["15.1.2"]
+wstg = []
+cwe = [829]
+owasp = []
+evidence = ["CVE-2026-42211", "GHSA-2xp9-vwfh-vxw4", "GHSA-26w7-cxv4-gfx2", "CVE-2026-96889", "CVE-2026-119347"]
+
+[[item]]
+id = "MFS-TOOLCHAIN-07"
+title = "Framework advisories are tracked at the source and re-tested after upgrade"
+verify = """
+The team follows the repository advisory lists and security-release announcements of the framework, its \
+adapters, and composed components such as Nitro, not only the GitHub Advisory Database, within documented \
+remediation time frames. After an upgrade for an advisory, the reported variant is re-tested against the deployed \
+application.
+"""
+why = """
+Framework advisories reach the Advisory Database days or weeks after publication, or not at all, and fixes have \
+repeatedly closed the reported case but not the class, leaving a version the inventory reports as patched \
+exploitable.
+"""
+applies_to = ["framework dependencies", "deployment adapters"]
+checked_by = ["manual"]
+asvs = ["15.1.1", "15.2.1"]
+wstg = []
+cwe = []
+owasp = []
+evidence = ["CVE-2026-71315", "CVE-2026-128071", "GHSA-vrh2-cfcx-c3fg", "CVE-2026-55685"]
+
+[[item]]
+id = "MFS-TOOLCHAIN-08"
+title = "No framework line in production is past end of life"
+verify = """
+Each framework major line in production is within its maintainer's support window, and its upgrade is scheduled \
+before the end-of-life date. An application on an end-of-life line is treated as carrying every later advisory \
+for that framework, unfixed.
+"""
+why = """
+Advisories continue to name end-of-life lines after fixes stop, so an application can follow every security \
+release on its line and still be exposed.
+"""
+applies_to = ["framework dependencies"]
+checked_by = ["config"]
+asvs = ["15.2.1"]
+wstg = []
+cwe = [1104]
+owasp = []
+evidence = ["CVE-2026-114130", "CVE-2026-119199"]
+
+[[item]]
+id = "MFS-TOOLCHAIN-09"
+title = "A compromised framework release can be detected and rolled back"
+verify = """
+Framework and adapter packages are installed from a lockfile with integrity hashes, releases with verifiable \
+provenance are preferred and their provenance checked where available, and the team can pin and redeploy a \
+known-good framework version within its documented remediation time frame.
+"""
+why = """
+The framework is the most privileged package an application installs. A framework's own publishing pipeline has \
+shipped credential-stealing malware, and framework CI workflows have allowed outside code execution.
+"""
+applies_to = ["framework dependencies", "CI runners"]
+checked_by = ["config", "manual"]
+asvs = ["15.2.4"]
+wstg = []
+cwe = [506, 494]
+owasp = []
+evidence = ["CVE-2026-45321", "GHSA-j47w-4mr3-8gq6", "GHSA-gr7v-jghp-mwvf"]

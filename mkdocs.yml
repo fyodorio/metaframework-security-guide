@@ -1,0 +1,85 @@
+# Static site for the guide. The Markdown in the repository is the source;
+# scripts/build-site.py stages a copy into .site-src/ (adapting links and
+# anchors only) and the generator builds from there:
+#
+#   python3 scripts/build-site.py && zensical build   # output in site/
+#   python3 scripts/build-site.py && zensical serve   # local preview
+#
+# Built with Zensical, which reads this file; it also builds unchanged with
+# Material for MkDocs (`mkdocs build`). See .github/workflows/site.yml.
+
+site_name: Metaframework Application Security Guide
+site_description: >-
+  Where full-stack metaframework applications hide their trust boundaries,
+  what goes wrong there, and how to verify it does not.
+# Where the site is served. The 404 page links from here, so it must match the
+# deployment (change it when the site moves, e.g. to an owasp.org address).
+site_url: https://fyodorio.github.io/metaframework-security-guide/
+repo_url: https://github.com/fyodorio/metaframework-security-guide
+repo_name: metaframework-security-guide
+copyright: >-
+  Documentation licensed under
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
+  tooling under the MIT License.
+
+docs_dir: .site-src
+site_dir: site
+
+nav:
+  - Home: index.md
+  - Risk areas:
+      - risk-areas/request-surface.md
+      - risk-areas/layer-disagreement.md
+      - risk-areas/server-to-client-data.md
+      - risk-areas/framework-output-sinks.md
+      - risk-areas/shared-request-state.md
+      - risk-areas/server-built-destinations.md
+      - risk-areas/toolchain-and-lifecycle.md
+  - Verification checklist: checklist.md
+  - OWASP mapping: mapping.md
+  - Covered elsewhere: covered-elsewhere.md
+  - References: references.md
+  - Project:
+      - Roadmap: roadmap.md
+      - Contributing: contributing.md
+      - Maintenance: maintenance.md
+      - Data sources: data/index.md
+
+theme:
+  name: material
+  # No Google Fonts: the site makes no third-party requests and sets no cookies.
+  font: false
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-4
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-7
+        name: Light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - attr_list # heading ids written by scripts/build-site.py
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+extra:
+  generator: false

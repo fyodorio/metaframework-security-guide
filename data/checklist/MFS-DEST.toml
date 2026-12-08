@@ -1,0 +1,130 @@
+# Verification checklist source for one risk area.
+# Edit this file, then run `python3 scripts/build-docs.py` to regenerate checklist.md.
+# Field reference: data/README.md
+
+area = "MFS-DEST"
+
+[[item]]
+id = "MFS-DEST-01"
+title = "The public origin is configured, not taken from the request"
+verify = """
+The application's public origin, and the proxies whose forwarding headers are trusted, are set explicitly in \
+framework or adapter configuration. Requests with a forged `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, or \
+port change none of the absolute URLs, redirects, server-side fetch targets, or error-page fetches the \
+application produces.
+"""
+why = """
+Frameworks and adapters rebuild the application's own origin from request headers for server actions, error \
+pages, image endpoints, and absolute URLs, so the attacker chooses where the server connects.
+"""
+applies_to = ["deployment adapters", "self-hosted servers", "server functions and actions", "error pages"]
+checked_by = ["config", "runtime"]
+asvs = ["4.1.3"]
+wstg = ["WSTG-INJT-14"]
+cwe = [918]
+owasp = ["API7:2023"]
+evidence = ["CVE-2024-34351", "CVE-2026-64649", "CVE-2026-25545", "GHSA-m8p5-r7qv-cx4c", "CVE-2025-31137", "GHSA-666v-h3xv-69cv"]
+
+[[item]]
+id = "MFS-DEST-02"
+title = "Every framework feature that fetches has an exact destination allowlist"
+verify = """
+Image optimizers, icon and font fetchers, prerender crawlers, and realtime transports in use fetch only from an \
+allowlist of scheme, host, port, and path prefix, compared against the parsed URL rather than as a substring or \
+unanchored regular expression. Schemes other than `https` are refused unless listed, and the allowlisted hosts are \
+reviewed for open redirects and for DNS controlled by third parties.
+"""
+why = """
+These fetches are configuration, not code the application reviews as a fetch call. Framework allowlists have been \
+satisfied by an allowed host anywhere in the URL, by a `data:` URI written with an allowed host, and by an \
+allowlisted host's DNS.
+"""
+applies_to = ["image optimization", "icon and font fetching", "prerendering", "realtime transports"]
+checked_by = ["config", "runtime"]
+asvs = ["1.3.6", "13.2.4"]
+wstg = ["WSTG-INJT-16"]
+cwe = [918]
+owasp = ["API7:2023"]
+evidence = ["CVE-2024-42352", "CVE-2026-94483", "CVE-2026-102983", "GHSA-c335-jqf9-8wmc", "GHSA-8mxp-f253-7mw4"]
+
+[[item]]
+id = "MFS-DEST-03"
+title = "Server-side fetches do not follow redirects into new destinations"
+verify = """
+Fetches the framework and application make on the server — self-fetches during rendering and prerendering, \
+error-page fetches, and server-action redirects — do not follow redirects, or validate every hop against the same \
+allowlist as the first.
+"""
+why = """
+Framework self-fetch fallbacks and prerender crawls have validated the first URL and then followed a redirect to \
+an internal one.
+"""
+applies_to = ["prerendering", "self-fetches", "server functions and actions"]
+checked_by = ["static", "runtime"]
+asvs = ["15.3.2"]
+wstg = ["WSTG-INJT-16"]
+cwe = [918]
+owasp = ["API7:2023"]
+evidence = ["GHSA-prjg-x2qj-wj3g", "CVE-2025-67647"]
+
+[[item]]
+id = "MFS-DEST-04"
+title = "Rewrite and proxy destinations are not built from the request"
+verify = """
+No rewrite, proxy rule, middleware, or handler builds a destination host from request input. Where a route prefix \
+is matched or stripped before forwarding, the match requires a path-segment boundary, and the result is parsed \
+again and confirmed to be a path on the intended upstream.
+"""
+why = """
+Rewrites and proxy rules turn the server into a client of whatever they resolve to. A prefix stripped without a \
+boundary has turned a request path into an absolute URL, in middleware the application never wrote.
+"""
+applies_to = ["rewrites", "proxy route rules", "generated middleware"]
+checked_by = ["static", "config"]
+asvs = ["1.3.6"]
+wstg = ["WSTG-INJT-16"]
+cwe = [441, 918]
+owasp = ["API7:2023"]
+evidence = ["CVE-2026-64645", "GHSA-q7p4-cm8g-969j", "GHSA-rhhp-7488-3qwf"]
+
+[[item]]
+id = "MFS-DEST-05"
+title = "Redirects stay on allowed origins after the browser parses them"
+verify = """
+Every redirect issued from request-influenced input — redirect helpers, form-action and loader redirects, \
+wildcard redirect rules, and trailing-slash and locale redirects — resolves, after the browser's URL parsing, to a \
+relative path or an allowlisted origin. Tests include `//`, `/\\`, `\\/`, tabs and other control characters, \
+encoded slashes, and `@`.
+"""
+why = """
+Framework redirect sanitizers and wildcard rules have been bypassed repeatedly by inputs the browser normalizes \
+into a different origin, including in follow-up fixes for the same sanitizer.
+"""
+applies_to = ["redirect helpers", "route rules", "form actions", "loaders"]
+checked_by = ["runtime", "static"]
+asvs = ["3.7.2"]
+wstg = ["WSTG-INJT-21", "WSTG-CLNT-04"]
+cwe = [601]
+owasp = []
+evidence = ["GHSA-86w3-6rh7-mmxq", "GHSA-p4h3-4h99-9665", "GHSA-pqxc-r4h5-jc95", "CVE-2026-114060", "CVE-2026-53669", "CVE-2026-139997", "CVE-2026-49456"]
+
+[[item]]
+id = "MFS-DEST-06"
+title = "Outbound connections are restricted below the application"
+verify = """
+Processes that serve requests cannot reach cloud metadata endpoints, link-local, loopback, or private address \
+ranges unless explicitly allowed. The restriction is enforced on the resolved address at connection time, so a DNS \
+answer that changes after validation does not bypass it.
+"""
+why = """
+Framework features fetch on the application's behalf in places nobody reviewed, and their own allowlists have \
+failed. A network-level restriction is the control that still holds when an application-level check is missing \
+or wrong.
+"""
+applies_to = ["self-hosted servers", "containers", "serverless functions"]
+checked_by = ["config", "runtime"]
+asvs = ["13.2.5"]
+wstg = ["WSTG-INJT-16", "WSTG-CLNT-19"]
+cwe = [918]
+owasp = ["API7:2023"]
+evidence = ["CVE-2026-94483"]

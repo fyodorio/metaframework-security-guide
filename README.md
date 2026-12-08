@@ -1,34 +1,41 @@
-# Top 10 Metaframework Security Risks
+# Metaframework Application Security Guide
 
 ## Summary
 
-[This project](index.md) develops a focused, evidence-backed awareness document for the security risks introduced or amplified when JavaScript and TypeScript [metaframeworks](https://metaframe.works/comparison/) combine routing, rendering, data access, server capabilities, build tooling, caching, and deployment adapters.
+Full-stack [metaframeworks](index.md) — Next.js, Nuxt, Astro, SvelteKit, React Router, and their peers — make it easy to ship attack surface you never meant to ship: a server function that anyone on the internet can call, server-side data serialized into a page, a cache that serves one user's page to the next. The vulnerabilities themselves are familiar — broken access control, cross-site scripting, data exposure, server-side request forgery. What is new is **where they hide**.
+
+[This guide](index.md) shows teams that build and review these applications where to look, what goes wrong there, and how to verify it does not — and links each of those places to the OWASP guidance they already use.
+
+The subject is the application a team builds, not the framework. Framework advisories are used as evidence of where applications fail; fixing the frameworks is their maintainers' work.
 
 ## Why this work exists
 
-General [web](https://owasp.org/www-project-top-ten/), [API](https://owasp.org/API-Security/), and [client-side](https://owasp.org/www-project-top-10-client-side-security-risks/) security guidance is essential, but it does not organize the shared trust-boundary failures of frameworks such as [Next.js](https://nextjs.org), [Nuxt](https://nuxt.com), [Astro](https://astro.build), [SvelteKit](https://svelte.dev/docs/kit/introduction), [React Router](https://reactrouter.com), [TanStack Start](https://tanstack.com/start/latest), [Qwik City](https://qwik.dev), [Quasar](https://quasar.dev), and [SolidStart](https://start.solidjs.com) in one place. Their convenience features can turn a page into an API, a component into a server capability, or an internal transport into a public request variant.
+Every vulnerability in this guide happens at a **trust boundary**: a point where a request, data, or code passes between parties that trust each other differently — the browser and the server, one user and another, the internet and an internal service, the developer's machine and the web. Security controls belong at those crossings.
 
-The project identifies those patterns, connects them to established weakness taxonomies and published advisories, and provides prevention and verification guidance that teams can apply throughout design, development, deployment, and operations.
+In a traditional web application, the crossings are visible: the API is a separate deliverable with its own routes, contract, and review. A metaframework merges routing, rendering, data loading, server code, caching, and deployment into one project, and the crossings become implicit — a file name, a `"use server"` directive, an export, an adapter default. A page becomes an API, a component becomes a server endpoint, and an internal transport becomes a public request. The checks a team knows to write are easy to put in the wrong place, or to leave out.
 
-## Purpose and deliverables
+OWASP's general guidance — the [Top 10](https://owasp.org/www-project-top-ten/), [ASVS](https://owasp.org/www-project-application-security-verification-standard/), the [API Security Top 10](https://owasp.org/API-Security/), and [Client-Side Security Risks](https://owasp.org/www-project-top-10-client-side-security-risks/) — explains each weakness well, but assumes the reviewer can see where those crossings are. This project focuses on that part: it identifies where metaframeworks hide those crossings, supports each area with advisories from several framework families, and turns the result into checks a reviewer can run.
 
-The project will deliver:
+## What it contains
 
-- a maintained, prioritized [Top 10 awareness taxonomy](index.md#the-top-10);
-- a detailed risk page for each category, including CWE mappings and representative evidence;
-- practical prevention and verification guidance for full-stack metaframework applications;
-- a transparent evidence and data-collection method for future revisions;
-- versioned documentation releases and an open research reference catalog.
+- [Seven risk areas](index.md#risk-areas), unordered, each defined by where a weakness hides in a metaframework application rather than by weakness class. Each page covers failure modes, prevention and verification priorities, CWE mappings, and representative cross-framework advisory evidence.
+- A [verification checklist](checklist.md) whose items map to [ASVS 5.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0) requirements, [WSTG](https://owasp.org/www-project-web-security-testing-guide/) tests, and CWEs, and say whether each can be checked by static analysis, configuration review, runtime testing, or manual review. Every area has checklist items; practitioner review of them is planned in the [roadmap](roadmap.md).
+- A [mapping to other OWASP guidance](mapping.md) — the OWASP Top 10:2025, API Security Top 10, Client-Side Security Risks, and CI/CD Security Risks, and a list of topics [covered elsewhere](covered-elsewhere.md) that the guide deliberately leaves to those projects.
+- An [evidence ledger](data/evidence.toml) assigning every cited advisory to an area, a [research reference catalog](references.md) with an explicit framework scope note, and [maintenance tooling](maintenance.md) that re-checks every citation on a stated cadence.
 
-This is an awareness document and a starting point for a risk-based application security program — not a complete security standard or a replacement for framework-specific guidance. Teams should use it with explicit risk assessment, reusable security controls, threat modeling, secure design and code review, continuous testing, and operational metrics.
+The checklist, mapping, and ledger are [structured data](data/README.md), so tools can consume them.
 
-The first year focuses on establishing the taxonomy and evidence model, validating both with practitioners, and publishing a versioned revision. See the [detailed roadmap](roadmap.md).
+This is guidance and a starting point for a risk-based application security program — not a standard, a ranking, or a replacement for ASVS, the OWASP Top 10 lists, or framework-specific guidance.
+
+The project is in active development. Completing the checklist, gathering practitioner evidence, and public review are planned in the [roadmap](roadmap.md).
 
 ## Read and participate
 
-- [Read the detailed index and Top 10](index.md)
+- [Read the index and risk areas](index.md)
+- [Use the verification checklist](checklist.md)
+- [See how the areas map to other OWASP lists](mapping.md)
 - [View the project roadmap](roadmap.md)
 - [Contribute research or improvements](contributing.md)
 - [Review research references](references.md)
 - [Maintain the evidence base](maintenance.md)
-- [License: CC BY-SA 4.0](LICENSE)
+- License: documentation under [CC BY-SA 4.0](LICENSE); the tooling in `scripts/` under the [MIT License](scripts/LICENSE)

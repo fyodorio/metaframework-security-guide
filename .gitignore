@@ -1,1 +1,8 @@
 .idea/
+
+# Python environment
+.venv/
+
+# Static site build
+.site-src/
+site/

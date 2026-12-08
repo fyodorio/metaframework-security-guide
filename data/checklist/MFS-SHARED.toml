@@ -1,0 +1,151 @@
+# Verification checklist source for one risk area.
+# Edit this file, then run `python3 scripts/build-docs.py` to regenerate checklist.md.
+# Field reference: data/README.md
+
+area = "MFS-SHARED"
+
+[[item]]
+id = "MFS-SHARED-01"
+title = "Per-request data never outlives its request"
+verify = """
+Request-, user-, and tenant-derived values are held only in request-scoped storage: the framework's request \
+context, `AsyncLocalStorage`, or function arguments. Module-scope variables, singletons, and stores created at \
+import time hold no per-user data, and batching, deduplication, and in-flight cache helpers are tested with \
+concurrent requests from different users and from preview and public sessions.
+"""
+why = """
+One long-lived server process serves every user. Framework batching primitives, renderer contexts, and in-flight \
+cache fills have each handed one request's data to another.
+"""
+applies_to = ["module-scope state", "batching and deduplication", "renderer contexts", "draft and preview modes"]
+checked_by = ["static", "runtime"]
+asvs = ["15.4.1"]
+wstg = []
+cwe = [488, 362]
+owasp = []
+evidence = ["GHSA-hgv7-v322-mmgr", "CVE-2026-59896", "CVE-2026-94544"]
+
+[[item]]
+id = "MFS-SHARED-02"
+title = "Every cache key covers every input that changes the response"
+verify = """
+For each cache in use — the framework's data, fetch, payload, and `use cache` caches, incremental regeneration, \
+the CDN, and any reverse proxy — the key is documented and includes each input that changes the response: \
+cookies and authorization state, tenant and root parameters, locale, request body, rendering variant, and draft \
+mode. A response that varies by a request header, including headers the framework negotiates on, carries a \
+matching `Vary`.
+"""
+why = """
+Framework caches have been keyed on less than their responses depend on: no user dimension for page payloads, no \
+request body for server-side fetches, no root parameters, and a missing `Vary` for a header the framework itself \
+negotiates.
+"""
+applies_to = ["framework data caches", "CDNs and reverse proxies", "incremental regeneration", "multi-tenant applications"]
+checked_by = ["config", "runtime"]
+asvs = ["14.2.2", "14.2.5"]
+wstg = ["WSTG-CONF-14"]
+cwe = [524]
+owasp = ["API8:2023"]
+evidence = ["CVE-2026-71316", "CVE-2026-64648", "CVE-2026-103004", "CVE-2026-119790", "GHSA-4f37-qxr7-j52m"]
+
+[[item]]
+id = "MFS-SHARED-03"
+title = "Distinct inputs cannot produce the same cache key"
+verify = """
+Keys for framework and application caches are derived from an unambiguous encoding of their inputs and, where \
+hashed, from a collision-resistant hash such as SHA-256. Tests confirm that inputs differing only in invalid \
+UTF-8, binary content, embedded quotes, or key delimiters produce different keys.
+"""
+why = """
+Framework cache keys have collided through lossy text decoding, a 32-bit hash, serialization that did not escape \
+delimiters, and binary arguments, each serving one input's result for another.
+"""
+applies_to = ["framework data caches", "server islands", "transfer state"]
+checked_by = ["static", "runtime"]
+asvs = ["14.2.2"]
+wstg = []
+cwe = [524]
+owasp = []
+evidence = ["CVE-2026-64647", "GHSA-83pw-83rq-5gh2", "CVE-2026-128076", "CVE-2026-119349"]
+
+[[item]]
+id = "MFS-SHARED-04"
+title = "Deployed responses carry the cache directives the application intends"
+verify = """
+`Cache-Control`, `Vary`, and `Set-Cookie` are read on deployed responses at the CDN edge, not in source. \
+Authenticated, personalized, server-function, redirect, and error responses are `private, no-store` unless \
+deliberately shared, and no response carrying `Set-Cookie` is stored in a shared cache. The check is repeated after \
+each framework, adapter, or project-template upgrade, on every deployment target.
+"""
+why = """
+The directive a browser or CDN sees is decided by more than the application: a project template has marked every \
+response public, a route-rule cache has overwritten `private` and replayed cookies, an adapter has decided \
+cacheability, and a transport has sent no directive at all.
+"""
+applies_to = ["server functions and actions", "route rules", "deployment adapters", "project templates", "CDNs and reverse proxies"]
+checked_by = ["config", "runtime"]
+asvs = ["14.3.2", "14.2.2"]
+wstg = ["WSTG-CONF-14"]
+cwe = [525, 524]
+owasp = ["API8:2023"]
+evidence = ["GHSA-j5fg-jh38-f8q6", "GHSA-39r7-wfcx-99xg", "CVE-2026-27118", "GHSA-72w2-pxqp-6q93"]
+
+[[item]]
+id = "MFS-SHARED-05"
+title = "A request variant cannot poison the page's cache entry"
+verify = """
+For each cached route, requests that the framework serves differently — RSC and data flags, prefetch headers, \
+`Accept`, malformed conditional headers, rendering-mode flags, and redirect triggers — are sent first, and the \
+page is then fetched without them through the production CDN. The clean request never receives the variant's \
+response.
+"""
+why = """
+One route answers several kinds of request. Framework variants have been stored under the key a plain request for \
+the page reads, from RSC payloads and redirects to a malformed `If-Match` header.
+"""
+applies_to = ["CDNs and reverse proxies", "data and RSC requests", "incremental regeneration"]
+checked_by = ["runtime"]
+asvs = ["14.2.5"]
+wstg = ["WSTG-CONF-14"]
+cwe = [524]
+owasp = []
+evidence = ["CVE-2024-46982", "CVE-2026-44576", "CVE-2026-44572", "CVE-2025-27415", "CVE-2025-43864", "CVE-2026-41322", "GHSA-jxc9-w3j6-pwp2"]
+
+[[item]]
+id = "MFS-SHARED-06"
+title = "Caches are purged after a caching defect is patched"
+verify = """
+The upgrade procedure for a framework or adapter security release that concerns caching includes purging CDN, \
+edge, incremental-regeneration, and framework cache stores, and the purge is recorded with the upgrade.
+"""
+why = """
+Upgrading stops new poisoned or cross-user entries but does not remove existing ones, and framework caches can \
+persist entries across restarts.
+"""
+applies_to = ["CDNs and reverse proxies", "incremental regeneration", "framework data caches"]
+checked_by = ["manual"]
+asvs = ["14.2.2"]
+wstg = []
+cwe = [524]
+owasp = []
+evidence = ["CVE-2026-71316", "CVE-2026-119350"]
+
+[[item]]
+id = "MFS-SHARED-07"
+title = "Request parsing cannot modify prototypes shared by the process"
+verify = """
+Form, query, and JSON parsing in framework and application code rejects `__proto__`, `constructor`, and \
+`prototype` keys or builds objects without prototypes, on the framework version deployed. A test submits those keys \
+through every form and action transport and confirms that built-ins are unchanged on a later request.
+"""
+why = """
+Framework form parsers map field names onto objects. A pollution persists for every later request on the process, \
+so one request changes behavior for all users until a restart.
+"""
+applies_to = ["form actions", "server functions and actions", "request parsers"]
+checked_by = ["static", "runtime"]
+asvs = ["15.3.6"]
+wstg = ["WSTG-INJT-19"]
+cwe = [1321]
+owasp = []
+evidence = ["GHSA-cvf2-p22x-xw37", "CVE-2026-32701"]

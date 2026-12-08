@@ -24,13 +24,13 @@ This is the only check whose output is a definite action.
 
 ### kev
 
-Reports which cited CVE identifiers appear in the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), with the date added and whether ransomware use is known. A new entry is worth a sentence in the relevant risk page, as `MFR08` carries for `CVE-2025-55182`. Date any such claim, because catalog membership is a point-in-time fact.
+Reports which cited CVE identifiers appear in the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), with the date added and whether ransomware use is known. A new entry is worth a sentence in the relevant risk area page, as `MFS-TOOLCHAIN` carries for `CVE-2025-55182`. Date any such claim, because catalog membership is a point-in-time fact.
 
-Do not annotate the evidence lists wholesale with exploitation status. It changes independently of anything in this repository, and duplicating it across ten risk pages guarantees that some copies will be wrong.
+Do not annotate the evidence lists wholesale with exploitation status. It changes independently of anything in this repository, and duplicating it across every risk area page guarantees that some copies will be wrong.
 
 ### epss
 
-Reports [EPSS](https://www.first.org/epss/) scores, highest first. Scores move daily, so treat them as orientation when deciding which categories deserve deeper treatment — never as content to copy into a document. Recently published advisories are usually unscored.
+Reports [EPSS](https://www.first.org/epss/) scores, highest first. Scores move daily, so treat them as orientation when deciding which areas deserve deeper treatment — never as content to copy into a document. Recently published advisories are usually unscored.
 
 ### links
 
@@ -41,20 +41,47 @@ Reports the HTTP status of every external URL. Two results need judgement rather
 
 Verify a replacement URL before substituting it. A citation pointing at a temporarily unavailable canonical page is better than one pointing at a stable wrong page.
 
+## The build script
+
+`scripts/build-docs.py` checks the guide's structured data and regenerates the documents built from it: the [verification checklist](checklist.md), the [OWASP mapping](mapping.md), and the *Related guidance* section of each risk area page. It needs Python 3.11 or later and nothing else, and its sources are described in [`data/README.md`](data/README.md).
+
+```bash
+python3 scripts/build-docs.py           # validate and regenerate
+python3 scripts/build-docs.py --check   # validate; fail if generated text is stale
+python3 scripts/build-docs.py --json    # all areas, checklist items, and ledger entries
+```
+
+It fails when an advisory is linked in any document but missing from the [evidence ledger](data/evidence.toml), when a ledger entry is no longer linked anywhere, when one advisory is linked to two different URLs, when an area, mapping, or checklist identifier is malformed, and when a checklist item cites evidence the ledger assigns to a different area. The first of these keeps the ledger complete with respect to what the guide cites: no advisory can be cited without being classified. It says nothing about advisories the guide has not yet reviewed; the monthly sweep below covers those.
+
+## The website
+
+The guide is also published as a static website, built from these same Markdown files by [`.github/workflows/site.yml`](.github/workflows/site.yml) on every push to `main`; pull requests build it without publishing. Nothing about the documents changes for the site. `scripts/build-site.py` copies the pages into `.site-src/`, points links to data and license files at GitHub, gives each heading the same anchor GitHub does, and fails on a link to a missing file or heading. [`mkdocs.yml`](mkdocs.yml) holds the navigation and theme; a new page must be added to its `nav`.
+
+To preview it locally, install the generator pinned in [`site-requirements.txt`](site-requirements.txt) into a virtual environment once, then stage and serve:
+
+```bash
+uv venv && uv pip install -r site-requirements.txt   # once; or python3 -m venv .venv && .venv/bin/pip install -r site-requirements.txt
+python3 scripts/build-site.py && .venv/bin/zensical serve --open
+```
+
+The preview is at `http://localhost:8000/metaframework-security-guide/`, the same path as the published site. It reloads when the staged copy changes, not the sources: after editing a page, run `scripts/build-site.py` again. `.venv/`, `.site-src/`, and the built `site/` are not committed.
+
+The site loads no third-party fonts, scripts, or analytics. `site_url` in `mkdocs.yml` must match where the site is published, because the 404 page links from it; change it when the site moves.
+
 ## Cadence
 
 Monthly, or after any framework security release the project intends to cite:
 
-1. Run the script with `--links`.
+1. Run the script with `--links`, and `python3 scripts/build-docs.py --check`.
 2. Apply the identifier substitutions it reports.
-3. Review new advisories from the frameworks in scope against the existing categories. Most belong in [references](references.md); promote one into a risk page only when it demonstrates a root cause the page does not yet evidence. Where an advisory could fit more than one category, follow the interim rules under [open classification questions](roadmap.md#open-classification-questions), and record any new boundary question there.
-4. Note any new KEV entry in the relevant risk page, with its date.
+3. Review new advisories from the frameworks in scope. Cite each in the [references](references.md) section for its area, and add it to the [evidence ledger](data/evidence.toml) with a primary area, any secondary areas, and its framework family; `build-docs.py` fails until every cited advisory has an entry. Promote one into a risk area page only when it demonstrates a root cause the page does not yet evidence. An advisory that fits no area is recorded as `unclassified`, not forced into the nearest one; see [adding or changing an area](roadmap.md#adding-or-changing-an-area).
+4. Note any new KEV entry in the relevant risk area page, with its date.
 5. Update the review date in the [citing advisories](references.md#citing-advisories) section.
 
 Per release cycle, additionally:
 
-1. Re-read the risk pages for evidence that has become redundant. Advisory lists are representative, not exhaustive; an entry that no longer illustrates anything the page does not already establish should be moved to the references catalog.
-2. Confirm CWE mappings still match the evidence cited beneath them.
+1. Re-read the risk area pages for evidence that has become redundant. Advisory lists are representative, not exhaustive; an entry that no longer illustrates anything the page does not already establish should be moved to the references catalog.
+2. Confirm CWE mappings still match the evidence cited beneath them, and that each checklist item's ASVS and WSTG references still resolve in the versions it names. When a new ASVS release appears, re-map the checklist deliberately rather than renaming identifiers in place. WSTG references follow its master branch, which renumbers tests: confirm each identifier against the identifier table in its file, not only that the link resolves. In December 2026, `WSTG-INJT-16` changed from Host Header Injection to Server-Side Request Forgery, so an unchanged identifier silently pointed at a different test.
 3. Record what was reviewed and what changed, per the release criteria in the [roadmap](roadmap.md).
 
 ## Sources to watch
@@ -64,7 +91,7 @@ Framework security channels, for advisories in scope:
 - [Next.js blog](https://nextjs.org/blog) and its [security release program](https://nextjs.org/blog/next-security-release-program)
 - [Nuxt blog](https://nuxt.com/blog) and [`nuxt/nuxt` advisories](https://github.com/nuxt/nuxt/security/advisories)
 - [Astro](https://github.com/withastro/astro/security/advisories), [SvelteKit](https://github.com/sveltejs/kit/security/advisories), [React Router](https://github.com/remix-run/react-router/security/advisories), [TanStack Start](https://github.com/TanStack/router/security/advisories), [SolidStart](https://github.com/solidjs/solid-start/security/advisories)
-- [Qwik](https://github.com/QwikDev/qwik/security/advisories), [Quasar](https://github.com/quasarframework/quasar/security/advisories), [Waku](https://github.com/wakujs/waku/security/advisories), [Analog](https://github.com/analogjs/analog/security/advisories), [RedwoodSDK](https://github.com/redwoodjs/sdk/security/advisories), [UmiJS](https://github.com/umijs/umi/security/advisories), [Vike](https://github.com/vikejs/vike/security/advisories), [Fresh](https://github.com/freshframework/fresh/security/advisories)
+- [Qwik](https://github.com/QwikDev/qwik/security/advisories), [Quasar](https://github.com/quasarframework/quasar/security/advisories), [Waku](https://github.com/wakujs/waku/security/advisories), [Analog](https://github.com/analogjs/analog/security/advisories), [RedwoodSDK](https://github.com/redwoodjs/sdk/security/advisories), [UmiJS](https://github.com/umijs/umi/security/advisories)
 - [Nitro](https://github.com/nitrojs/nitro/security/advisories), whose route rules Nuxt applications configure, and [Hono](https://github.com/honojs/hono/security/advisories) — cited only where a metaframework composes them, per the [scope note](references.md#scope-note-on-frameworks-cited)
 - [GitHub Advisory Database](https://github.com/advisories) and the [CVE Program](https://www.cve.org)
 
@@ -72,4 +99,4 @@ A vendor roundup post is worth citing alongside the individual advisories when i
 
 Watch the repository advisory lists directly, not only the GitHub Advisory Database. Quasar’s eleven July 2026 advisories reached the database as one record; Analog’s single critical SSRF advisory had not reached it at all. A framework whose advisories are mostly repository-hosted looks quiet from the database alone.
 
-Two sweep hazards are worth stating once. Frameworks publish on very different rhythms — Next.js, Nuxt, and Quasar in coordinated roundups; Astro continuously; most of the smaller frameworks sporadically — so a monthly sweep needs a date range per source rather than a “since the last post” check. And package-name matching mismatches framework names: `fresh` on npm is the Express HTTP-freshness library rather than Deno’s Fresh, `@builder.io/qwik-city` and `@qwik.dev/router` are the same framework across a rename, and React Router advisories are filed against `react-router`, `@remix-run/*`, and `@react-router/*` interchangeably. Confirm which project an advisory concerns before citing it.
+Two sweep hazards are worth stating once. Frameworks publish on very different rhythms — Next.js, Nuxt, and Quasar in coordinated roundups; Astro continuously; most of the smaller frameworks sporadically — so a monthly sweep needs a date range per source rather than a “since the last post” check. And package-name matching mismatches framework names: `@builder.io/qwik-city` and `@qwik.dev/router` are the same framework across a rename, and React Router advisories are filed against `react-router`, `@remix-run/*`, and `@react-router/*` interchangeably. Confirm which project an advisory concerns before citing it.
