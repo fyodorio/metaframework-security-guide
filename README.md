@@ -4,7 +4,7 @@
 
 Full-stack [metaframeworks](index.md) — Next.js, Nuxt, Astro, SvelteKit, React Router, and their peers — make it easy to ship attack surface you never meant to ship: a server function that anyone on the internet can call, server-side data serialized into a page, a cache that serves one user's page to the next. The vulnerabilities themselves are familiar — broken access control, cross-site scripting, data exposure, server-side request forgery. What is new is **where they hide**.
 
-[This guide](index.md) shows teams that build and review these applications where to look, what goes wrong there, and how to verify it does not — and links each of those places to the OWASP guidance they already use.
+[This guide](index.md) shows teams that build and review these applications where to look, what goes wrong there, and how to verify it does not — and links each of those places to the OWASP guidance they (hopefully!) already use.
 
 The subject is the application a team builds, not the framework. Framework advisories are used as evidence of where applications fail; fixing the frameworks is their maintainers' work.
 
