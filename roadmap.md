@@ -1,6 +1,6 @@
 # Project Roadmap
 
-This roadmap describes the first twelve months of work toward a maintained, evidence-led security guide for sites and applications built on metaframeworks. Dates are intentionally relative so that the sequence remains useful if the project starts later than expected.
+This roadmap describes the first twelve months of work toward a maintained, evidence-led security guide for sites and applications built on metaframeworks. Phases are relative rather than dated; the first is complete.
 
 ## Operating principles
 
@@ -13,18 +13,7 @@ This roadmap describes the first twelve months of work toward a maintained, evid
 
 ## Months 1–3: Establish the foundation
 
-Publish and maintain the risk areas, source catalog, roadmap, contribution process, and documentation license. Complete the [verification checklist](checklist.md) for every risk area, using `MFS-ENTRY` and `MFS-VARIANT` as the pattern, with each item mapped to ASVS 5.0 and WSTG.
-
-Agree scope boundaries in writing with the OWASP Top 10, API Security Top 10, Client-Side Security Risks, and ASVS projects, and offer a condensed Metaframework Security Cheat Sheet to the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org) that links back to the checklist.
-
-Create a living mapping from each risk area to relevant CWEs, adjacent OWASP projects, framework features, and known advisory patterns. Record inclusion and exclusion decisions, especially where a risk could fit more than one area.
-
-Define a minimum security review model for metaframework applications:
-
-1. identify assets, actors, trust boundaries, public request variants, data flows, external dependencies, and deployment layers;
-2. identify applicable risk areas, checklist items, and abuse cases;
-3. select reusable controls and verification activities appropriate to the risk; and
-4. record gaps, remediation owners, and evidence of completion.
+The foundation is published and now needs maintaining rather than writing: the risk areas, source catalog, roadmap, contribution process, and documentation license; the [verification checklist](checklist.md), with items for every risk area, each mapped to ASVS 5.0 and WSTG; the living mapping from each area to CWEs and adjacent OWASP projects in the [OWASP mapping](mapping.md); the inclusion and exclusion decisions in [Covered elsewhere](covered-elsewhere.md) and the [evidence ledger](data/evidence.toml); and the review model for an application in the [index](index.md#applying-the-guide-within-an-application-security-program).
 
 ## Months 4–6: Establish the evidence model
 
@@ -34,7 +23,7 @@ For each assessed application and reporting period, collect anonymized and dedup
 
 1. framework, major version, router and rendering modes, adapter, hosting model, and shared-cache presence;
 2. number of applications tested and whether each mapped CWE was observed at least once;
-3. assessment coverage for each risk area and checklist item, so “not observed” is not interpreted as “not tested”;
+3. assessment coverage for each risk area and checklist item, so "not observed" is not interpreted as "not tested";
 4. finding source, such as design review, code review, SAST, SCA, dynamic testing, bug bounty, incident response, or framework advisory;
 5. validated CWE, CVE/GHSA, CVSS, exploit prerequisites, affected request variants, and remediation state where available; and
 6. a minimal de-identification model that does not collect secrets, customer data, exploit payloads, or unnecessary organization identifiers.
@@ -73,13 +62,13 @@ Maintain a public backlog, respond to evidence and correction submissions, revie
 
 Advisory records change after this project cites them: identifiers are assigned, records propagate between databases, exploitation status becomes known, and links rot. Re-check cited evidence on a schedule rather than assuming a published citation stays accurate — `scripts/check-advisories.py` automates the detection, and the [maintenance guide](maintenance.md) defines the checks and cadence.
 
-Use findings and feedback to improve the project’s reusable guidance. The goal is not to maximize area count, checklist length, or vulnerability volume; it is to help teams apply the most useful controls at the right points in their software lifecycle.
+Use findings and feedback to improve the project's reusable guidance. The goal is not to maximize area count, checklist length, or vulnerability volume; it is to help teams apply the most useful controls at the right points in their software lifecycle.
 
 ## Adding or changing an area
 
 The areas are not a fixed set, and their count is not a target. Every advisory the guide cites is assigned in the [evidence ledger](data/evidence.toml) to one primary area, to `elsewhere` with a reference to the guidance that owns it, or to `unclassified`. The build fails if a cited advisory has no entry, so the monthly sweep classifies each new advisory as it is added.
 
-A new area is proposed when the `unclassified` entries, or the secondary assignments of existing ones, show a root cause that meets all three inclusion criteria in the [index](index.md#status-and-intended-use) — architecture-specific, evidenced in at least two metaframework families, and losing its "where" if folded into an existing Top 10 category. Merging, splitting, or retiring an area follows the same test in reverse. Area and checklist identifiers are never reused; changes are recorded in the release notes with a mapping from old identifiers to new ones.
+A new area is proposed when the `unclassified` entries, or the secondary assignments of existing ones, show a root cause that meets all three inclusion criteria in the [index](index.md#status-and-intended-use) — architecture-specific, evidenced in at least two metaframework families, and losing its "where" if folded into an existing OWASP category. Merging, splitting, or retiring an area follows the same test in reverse. Area and checklist identifiers are never reused; changes are recorded in the release notes with a mapping from old identifiers to new ones.
 
 Proposals are made in an issue, collected between releases, and decided at the next versioned release rather than mid-cycle, so that monthly maintenance never moves evidence between areas on its own.
 

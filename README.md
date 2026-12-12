@@ -20,14 +20,14 @@ OWASP's general guidance — the [Top 10](https://owasp.org/www-project-top-ten/
 
 - [Seven risk areas](index.md#risk-areas), unordered, each defined by where a weakness hides in a metaframework application rather than by weakness class. Each page covers failure modes, prevention and verification priorities, CWE mappings, and representative cross-framework advisory evidence.
 - A [verification checklist](checklist.md) whose items map to [ASVS 5.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0) requirements, [WSTG](https://owasp.org/www-project-web-security-testing-guide/) tests, and CWEs, and say whether each can be checked by static analysis, configuration review, runtime testing, or manual review. Every area has checklist items; practitioner review of them is planned in the [roadmap](roadmap.md).
-- A [mapping to other OWASP guidance](mapping.md) — the OWASP Top 10:2025, API Security Top 10, Client-Side Security Risks, and CI/CD Security Risks, and a list of topics [covered elsewhere](covered-elsewhere.md) that the guide deliberately leaves to those projects.
+- A [mapping to other OWASP guidance](mapping.md) — the OWASP Top 10:2025, API Security Top 10, Client-Side Security Risks, and Top 10 CI/CD Security Risks, and a list of topics [covered elsewhere](covered-elsewhere.md) that the guide deliberately leaves to those projects.
 - An [evidence ledger](data/evidence.toml) assigning every cited advisory to an area, a [research reference catalog](references.md) with an explicit framework scope note, and [maintenance tooling](maintenance.md) that re-checks every citation on a stated cadence.
 
 The checklist, mapping, and ledger are [structured data](data/README.md), so tools can consume them.
 
 This is guidance and a starting point for a risk-based application security program — not a standard, a ranking, or a replacement for ASVS, the OWASP Top 10 lists, or framework-specific guidance.
 
-The project is in active development. Completing the checklist, gathering practitioner evidence, and public review are planned in the [roadmap](roadmap.md).
+The project is in active development. Gathering practitioner evidence and public review are planned in the [roadmap](roadmap.md).
 
 ## Read and participate
 

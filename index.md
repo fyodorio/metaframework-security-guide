@@ -29,7 +29,7 @@ Topics that fail the test — generic injection, authentication and sessions, lo
 The guide has three layers:
 
 - **Risk area pages** explain each area: where the metaframework hides it, its failure modes, prevention and verification priorities, CWE mappings, and representative advisory evidence.
-- **The [verification checklist](checklist.md)** turns those pages into review items, each mapped to ASVS 5.0 requirements, WSTG tests, CWEs, and evidence, and tagged with how it can be checked: static analysis, configuration review, runtime testing, or manual review. Every area has items; `MFS-ENTRY` and `MFS-VARIANT` were written first, as the pattern for the rest.
+- **The [verification checklist](checklist.md)** turns those pages into review items, each mapped to ASVS 5.0 requirements, WSTG tests, CWEs, and evidence, and tagged with how it can be checked: static analysis, configuration review, runtime testing, or manual review.
 - **The [evidence ledger](data/evidence.toml)** assigns every advisory cited anywhere in the guide to one primary area. A build check fails if a cited advisory is missing from it, so nothing in the evidence base goes unclassified silently.
 
 ## Risk areas
@@ -41,7 +41,7 @@ The guide has three layers:
 | [MFS-EXPOSE: Data the Server Sends to the Client](risk-areas/server-to-client-data.md) | Everything the server renders is published. |
 | [MFS-SINK: What the Framework Writes and Runs in the Browser](risk-areas/framework-output-sinks.md) | A framework API that writes markup is an output sink, and its escaping is part of your attack surface. |
 | [MFS-SHARED: State Shared Across Requests](risk-areas/shared-request-state.md) | Anything that outlives a request can carry one user's data to another. |
-| [MFS-DEST: Destinations the Server Builds from a Request](risk-areas/server-built-destinations.md) | Where the server connects, and where it sends the browser, is never taken from the request. |
+| [MFS-DEST: Destinations the Server Builds from a Request](risk-areas/server-built-destinations.md) | Where the server connects, and where it sends the browser, are never taken from the request. |
 | [MFS-TOOLCHAIN: Development, Build, and the Framework's Own Lifecycle](risk-areas/toolchain-and-lifecycle.md) | The machinery that builds and serves the application during development is part of its attack surface, and so is the framework's release history. |
 
 One principle applies to all of them: **verify the deployed combination.** Framework, bundler, build mode, adapter, runtime, CDN, and operating system each change security-relevant behavior, and the advisory record has examples of every one deciding whether a control ran. A control verified in development, or on a different target, is not verified.
@@ -61,7 +61,7 @@ Use the guide to find where your framework places the boundaries that ASVS and y
 For each application or service, teams should:
 
 1. **Inventory the request surface.** List the endpoints the framework creates from file conventions, server functions, modules, plugins, and adapters — from build output, not source — and every request variant each route answers: HTML, data, RSC/Flight, island, prefetch, action, locale, and error.
-2. **Threat-model each risk area against that inventory.** For each entry point and variant, ask who can invoke it, which layers interpret it, what it serializes to the client, what it writes into markup, what state outlives it, where it makes the server connect, and what of the toolchain is reachable. Write misuse cases for critical flows, including replay, concurrency, cross-tenant access, and cost amplification.
+2. **Threat-model each risk area against that inventory.** For each entry point and variant, ask who can invoke it, which layers interpret it, what it serializes to the client, what it writes into markup, what state outlives it, where it makes the server connect, and which parts of the toolchain are reachable. Write misuse cases for critical flows, including replay, concurrency, cross-tenant access, and cost amplification.
 3. **State the policy explicitly.** Authorization, server–client data contracts, cache policy, egress allowlists, resource budgets, and origin trust are requirements to write down, not framework defaults to assume. Where a framework convention such as "server-only" exists in code, make it an enforceable check.
 4. **Select checklist items** by the framework features in use, and verify them with the method each item's *Checked by* tag names — on the deployed combination.
 5. **Measure** coverage, findings, remediation, and recurring root causes, and record findings against checklist item IDs so the program can see which checks find real problems.

@@ -93,7 +93,7 @@ Form data, action arguments, and JSON bodies pass through a schema that lists al
 
 **Only intentionally exposed server functions are invocable**
 
-The set of server functions reachable over HTTP matches the set the application meant to expose. A client reference to one function cannot invoke another, arguments cannot be paired with a different function, and request payloads cannot name an arbitrary module or symbol. The framework version is within the patched range for the advisories below.
+The set of server functions reachable over HTTP matches the set the application meant to expose. A client reference to one function cannot invoke another, arguments cannot be paired with a different function, and request payloads cannot name an arbitrary module or symbol. The framework version is within the patched range for the advisories this item cites.
 
 *Why it matters here:* The server-function wire format decides what gets invoked. When the framework derives the target from the request, the reachable surface is defined by the deserializer rather than by the application.
 
@@ -225,7 +225,7 @@ Authorization enforced in middleware, proxies, or route rules is repeated at the
 
 **Path rules match the canonical path the router serves**
 
-Path-based rules (middleware matchers, route rules, rewrites, proxy scopes, base-path stripping) are evaluated against the same canonical form the router resolves. Tests vary case, trailing slashes, percent-encoding and double encoding, dot segments, backslashes, leading `//`, base-path prefixes without a separator, and locale prefixes, and confirm each variant either reaches the rule or is rejected.
+Path-based rules — middleware matchers, route rules, rewrites, proxy scopes, base-path stripping — are evaluated against the same canonical form the router resolves. Tests vary case, trailing slashes, percent-encoding and double encoding, dot segments, backslashes, leading `//`, base-path prefixes without a separator, and locale prefixes, and confirm each variant either reaches the rule or is rejected.
 
 *Why it matters here:* Matchers and routers in the same framework have normalized paths differently, so a correct rule silently never matched the request it was written for — the largest single series in the evidence base.
 
@@ -240,11 +240,11 @@ Path-based rules (middleware matchers, route rules, rewrites, proxy scopes, base
 
 **Request headers cannot change what is routed or rendered**
 
-Headers that a framework or deployment adapter uses internally to select a path, route, or rendering mode are stripped or overwritten at the edge, and cannot be supplied by a client. Test with the internal header names documented in the framework's and adapter's advisories.
+Headers that a framework or deployment adapter uses internally to select a path, route, or rendering mode are stripped or overwritten at the edge, and cannot be supplied by a client. Tests use the internal header names documented in the framework's and adapter's advisories.
 
 *Why it matters here:* Framework internals and adapters have read headers the application never declared, letting a client choose the path being served and skip the middleware that guards it.
 
-- **Applies to:** deployment adapters, middleware and proxies, ISR and serverless functions
+- **Applies to:** deployment adapters, middleware and proxies, incremental regeneration and serverless functions
 - **Checked by:** config, runtime
 - **ASVS 5.0.0:** [4.1.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x13-V4-API-and-Web-Service.md)
 - **WSTG:** [WSTG-ATHZ-02 Bypassing Authorization Schema](https://github.com/OWASP/wstg/blob/master/document/09-Authorization/02-Bypassing_Authorization_Schema.md)
@@ -282,7 +282,7 @@ Background, failure modes, and evidence: [MFS-EXPOSE](risk-areas/server-to-clien
 
 **Values passed to the client are explicit view models**
 
-Every value a server component, loader, page data function, server island, or server function hands to the client is built from an explicit list of the fields that principal may read. No database record, ORM entity, session object, or upstream API response is passed through whole, and the serialized payload — not the rendered page — is what the review inspects.
+Every value a server component, loader, page data function, server island, or server function hands to the client is built from an explicit list of the fields the requesting principal may read. No database record, ORM entity, session object, or upstream API response is passed through whole, and the serialized payload — not the rendered page — is what the review inspects.
 
 *Why it matters here:* The framework serializes whatever crosses from server to client code into the page or a data payload, whether or not a component displays it. A field the UI never renders is still published to anyone who reads the payload.
 
@@ -442,9 +442,9 @@ No request-derived value selects a component, element name, slot name, or templa
 
 **A nonce- or hash-based CSP covers the framework's own scripts**
 
-Every HTML response, including prerendered pages and island responses, carries a Content-Security-Policy whose nonces or hashes the framework's inline bootstrap and hydration scripts satisfy without `'unsafe-inline'`, with `object-src 'none'` and `base-uri 'none'`. Nonces are generated per response by the server, never derived from the request, and a response carrying a nonce is not stored in a shared cache.
+Every HTML response, including prerendered pages and island responses, carries a `Content-Security-Policy` whose nonces or hashes the framework's inline bootstrap and hydration scripts satisfy without `'unsafe-inline'`, with `object-src 'none'` and `base-uri 'none'`. Nonces are generated per response by the server, never derived from the request, and a response carrying a nonce is not stored in a shared cache.
 
-*Why it matters here:* The framework's own inline scripts push teams towards `'unsafe-inline'`, and a nonce taken from the request turned reflected input into stored XSS once a shared cache kept the response.
+*Why it matters here:* The framework's own inline scripts push teams toward `'unsafe-inline'`, and a nonce taken from the request turned reflected input into stored XSS once a shared cache kept the response.
 
 - **Applies to:** document shell, prerendered pages, shared caches
 - **Checked by:** config, runtime
@@ -576,7 +576,7 @@ The upgrade procedure for a framework or adapter security release that concerns 
 
 Form, query, and JSON parsing in framework and application code rejects `__proto__`, `constructor`, and `prototype` keys or builds objects without prototypes, on the framework version deployed. A test submits those keys through every form and action transport and confirms that built-ins are unchanged on a later request.
 
-*Why it matters here:* Framework form parsers map field names onto objects. A pollution persists for every later request on the process, so one request changes behavior for all users until a restart.
+*Why it matters here:* Framework form parsers map field names onto objects. A polluted prototype persists for every later request on the process, so one request changes behavior for all users until a restart.
 
 - **Applies to:** form actions, server functions and actions, request parsers
 - **Checked by:** static, runtime
@@ -681,7 +681,7 @@ Every redirect issued from request-influenced input — redirect helpers, form-a
 
 **Outbound connections are restricted below the application**
 
-Processes that serve requests cannot reach cloud metadata endpoints, link-local, loopback, or private address ranges unless explicitly allowed. The restriction is enforced on the resolved address at connection time, so a DNS answer that changes after validation does not bypass it.
+Processes that serve requests cannot reach cloud metadata endpoints or link-local, loopback, or private address ranges unless explicitly allowed. The restriction is enforced on the resolved address at connection time, so a DNS answer that changes after validation does not bypass it.
 
 *Why it matters here:* Framework features fetch on the application's behalf in places nobody reviewed, and their own allowlists have failed. A network-level restriction is the control that still holds when an application-level check is missing or wrong.
 
@@ -715,7 +715,7 @@ Background, failure modes, and evidence: [MFS-TOOLCHAIN](risk-areas/toolchain-an
 
 Development and preview servers bind to loopback in project scripts, containers, and remote development environments. Any exposure beyond that — `--host`, a published port, a tunnel — is deliberate, temporary, and authenticated, and a preview server never serves production traffic.
 
-*Why it matters here:* An exposed development server serves source, environment, and secrets by design, some frameworks bind all interfaces by default, and at least one framework now declares file reads through an exposed development server outside its security policy.
+*Why it matters here:* An exposed development server serves source, environment, and secrets by design. Some frameworks bind all interfaces by default, and at least one framework now declares file reads through an exposed development server outside its security policy.
 
 - **Applies to:** development servers, preview servers, containers and remote development
 - **Checked by:** config
@@ -728,7 +728,7 @@ Development and preview servers bind to loopback in project scripts, containers,
 
 **Development control channels authenticate the peer, not request headers**
 
-Devtools RPC, hot-reload sockets, inspectors, image tools, and AI-agent endpoints of the development server reject requests from other origins and from DNS-rebound hostnames. Any "local only" decision rests on the connecting peer address or a per-session token, not on `Origin`, `Referer`, `Sec-Fetch-Site`, or `Host`. Tested from a page on another origin, and from a rebinding hostname, while the development server runs.
+Devtools RPC, hot-reload sockets, inspectors, image tools, and AI-agent endpoints of the development server reject requests from other origins and from DNS-rebound hostnames. Any "local only" decision rests on the connecting peer address or a per-session token, not on `Origin`, `Referer`, `Sec-Fetch-Site`, or `Host`. The test runs from a page on another origin, and from a rebinding hostname, while the development server runs.
 
 *Why it matters here:* Development servers add control endpoints that can run commands, write files, or describe the project, and frameworks have guarded them with header checks that a non-browser client omits and a rebound hostname satisfies.
 
@@ -745,7 +745,7 @@ Devtools RPC, hot-reload sockets, inspectors, image tools, and AI-agent endpoint
 
 Environment files, runtime configuration, and credentials available to development and local build runs are scoped to development resources, and production secrets are supplied only at production runtime. Stale build output is removed before the development server starts, and development artifacts written to disk, such as TLS keys and caches, are readable only by the developer.
 
-*Why it matters here:* Development servers have served bundles with private runtime configuration and session secrets inlined, earlier production output from the same project, and arbitrary files through plugin module ids, so any secret present in the project directory should be assumed readable.
+*Why it matters here:* Development servers have served bundles with private runtime configuration and session secrets inlined, earlier production output from the same project, and arbitrary files through plugin module IDs, so any secret present in the project directory should be assumed readable.
 
 - **Applies to:** development servers, environment files, runtime configuration, build output
 - **Checked by:** config, manual
@@ -803,7 +803,7 @@ The component inventory for the application names the native libraries and vendo
 
 The team follows the repository advisory lists and security-release announcements of the framework, its adapters, and composed components such as Nitro, not only the GitHub Advisory Database, within documented remediation time frames. After an upgrade for an advisory, the reported variant is re-tested against the deployed application.
 
-*Why it matters here:* Framework advisories reach the Advisory Database days or weeks after publication, or not at all, and fixes have repeatedly closed the reported case but not the class, leaving a version the inventory reports as patched exploitable.
+*Why it matters here:* Framework advisories reach the Advisory Database days or weeks after publication, or not at all, and fixes have repeatedly closed the reported case but not the class, leaving exploitable a version the inventory reports as patched.
 
 - **Applies to:** framework dependencies, deployment adapters
 - **Checked by:** manual

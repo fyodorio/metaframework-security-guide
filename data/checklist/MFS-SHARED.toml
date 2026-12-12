@@ -139,7 +139,7 @@ Form, query, and JSON parsing in framework and application code rejects `__proto
 through every form and action transport and confirms that built-ins are unchanged on a later request.
 """
 why = """
-Framework form parsers map field names onto objects. A pollution persists for every later request on the process, \
+Framework form parsers map field names onto objects. A polluted prototype persists for every later request on the process, \
 so one request changes behavior for all users until a restart.
 """
 applies_to = ["form actions", "server functions and actions", "request parsers"]

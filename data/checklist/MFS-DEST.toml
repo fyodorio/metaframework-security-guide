@@ -112,7 +112,7 @@ evidence = ["GHSA-86w3-6rh7-mmxq", "GHSA-p4h3-4h99-9665", "GHSA-pqxc-r4h5-jc95",
 id = "MFS-DEST-06"
 title = "Outbound connections are restricted below the application"
 verify = """
-Processes that serve requests cannot reach cloud metadata endpoints, link-local, loopback, or private address \
+Processes that serve requests cannot reach cloud metadata endpoints or link-local, loopback, or private address \
 ranges unless explicitly allowed. The restriction is enforced on the resolved address at connection time, so a DNS \
 answer that changes after validation does not bypass it.
 """

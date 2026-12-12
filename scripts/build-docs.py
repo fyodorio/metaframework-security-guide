@@ -556,7 +556,7 @@ def render_mapping(model: dict, stats: dict) -> str:
         "# Mapping to OWASP Guidance",
         "",
         "This page links each risk area in this guide to the related entries in other OWASP projects — the Top 10, "
-        "the API Security Top 10, Client-Side Security Risks, the CI/CD Security Risks, ASVS, and the Web Security "
+        "the API Security Top 10, Client-Side Security Risks, the Top 10 CI/CD Security Risks, ASVS, and the Web Security "
         "Testing Guide — and to CWE. Standards bodies often call such a table a *crosswalk*.",
         "",
         "The two sides are not competing lists. The other projects classify vulnerabilities by **what kind** they "

@@ -9,7 +9,7 @@ id = "MFS-EXPOSE-01"
 title = "Values passed to the client are explicit view models"
 verify = """
 Every value a server component, loader, page data function, server island, or server function hands to the \
-client is built from an explicit list of the fields that principal may read. No database record, ORM entity, \
+client is built from an explicit list of the fields the requesting principal may read. No database record, ORM entity, \
 session object, or upstream API response is passed through whole, and the serialized payload — not the rendered \
 page — is what the review inspects.
 """

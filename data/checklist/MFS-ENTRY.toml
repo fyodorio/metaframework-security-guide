@@ -69,7 +69,7 @@ verify = """
 The set of server functions reachable over HTTP matches the set the application meant to expose. A client \
 reference to one function cannot invoke another, arguments cannot be paired with a different function, and \
 request payloads cannot name an arbitrary module or symbol. The framework version is within the patched range \
-for the advisories below.
+for the advisories this item cites.
 """
 why = """
 The server-function wire format decides what gets invoked. When the framework derives the target from the request, \

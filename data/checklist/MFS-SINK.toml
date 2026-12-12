@@ -117,13 +117,13 @@ evidence = ["CVE-2026-71318", "CVE-2026-71320", "CVE-2026-126361", "CVE-2026-501
 id = "MFS-SINK-06"
 title = "A nonce- or hash-based CSP covers the framework's own scripts"
 verify = """
-Every HTML response, including prerendered pages and island responses, carries a Content-Security-Policy whose \
+Every HTML response, including prerendered pages and island responses, carries a `Content-Security-Policy` whose \
 nonces or hashes the framework's inline bootstrap and hydration scripts satisfy without `'unsafe-inline'`, with \
 `object-src 'none'` and `base-uri 'none'`. Nonces are generated per response by the server, never derived from \
 the request, and a response carrying a nonce is not stored in a shared cache.
 """
 why = """
-The framework's own inline scripts push teams towards `'unsafe-inline'`, and a nonce taken from the request turned \
+The framework's own inline scripts push teams toward `'unsafe-inline'`, and a nonce taken from the request turned \
 reflected input into stored XSS once a shared cache kept the response.
 """
 applies_to = ["document shell", "prerendered pages", "shared caches"]

@@ -26,7 +26,7 @@ For a proposed advisory example, include:
 
 ### Advisory identifiers
 
-Cite the CVE identifier if one is assigned, otherwise the GHSA identifier — one identifier per label, never both. Link to `https://github.com/advisories/GHSA-…` once the advisory is in the GitHub Advisory Database, and to the maintainer’s repository advisory page until then; the repository URL remains valid afterward.
+Cite the CVE identifier if one is assigned, otherwise the GHSA identifier — one identifier per label, never both. Link to `https://github.com/advisories/GHSA-…` once the advisory is in the GitHub Advisory Database, and to the maintainer's repository advisory page until then; the repository URL remains valid afterward.
 
 A missing CVE identifier is an administrative state, not a property of the vulnerability. Maintainers request CVEs per advisory, and some decline to for lower-severity or development-only issues, so an advisory can be permanent, severe, and thoroughly documented without one. Do not label evidence as more or less serious, more or less exploited, or more or less responsibly disclosed based on which identifier it carries.
 
@@ -40,7 +40,7 @@ Do not submit customer data, secrets, private vulnerability reports, exploit pay
 
 The project focuses on risks that full-stack JavaScript/TypeScript metaframework architecture introduces or amplifies in the sites and applications built with it. A proposal should identify a durable, reusable root cause — not only a framework feature, a single code smell, a development preference, or one CVE.
 
-New areas need evidence that the existing ones cannot represent the problem clearly; the test and process are in the [roadmap](roadmap.md#adding-or-changing-an-area). A weakness class that an existing OWASP project already covers belongs in [Covered elsewhere](covered-elsewhere.md) unless a metaframework hides it. Changes to labels, area boundaries, or review-profile assessments should explain the reasoning, affected mappings and checklist items, and expected impact on readers. Area and checklist identifiers are permanent; renames and retirements are recorded in the release notes.
+New areas need evidence that the existing ones cannot represent the problem clearly; the test and process are in the [roadmap](roadmap.md#adding-or-changing-an-area). A weakness class that an existing OWASP project already covers belongs in [Covered elsewhere](covered-elsewhere.md) unless a metaframework hides it. Changes to labels or area boundaries should explain the reasoning, affected mappings and checklist items, and expected impact on readers. Area and checklist identifiers are permanent; renames and retirements are recorded in the release notes.
 
 ## Contribution workflow
 
@@ -54,11 +54,11 @@ Reviews focus on accuracy, scope fit, source quality, clarity, reproducibility, 
 
 ## Developer Certificate of Origin
 
-Contributions must be the contributor’s original work or work they are authorized to submit. Sign every commit with the [Developer Certificate of Origin (DCO)](https://github.com/apps/dco) sign-off:
+Contributions must be the contributor's original work or work they are authorized to submit. Sign every commit with the [Developer Certificate of Origin (DCO)](https://github.com/apps/dco) sign-off:
 
 `git commit -s -m "Describe the change"`
 
-The sign-off certifies that the contribution may be distributed under this repository’s license. Project maintainers may ask for clarification, provenance, or license information before accepting a contribution.
+The sign-off certifies that the contribution may be distributed under this repository's license. Project maintainers may ask for clarification, provenance, or license information before accepting a contribution.
 
 ## License
 

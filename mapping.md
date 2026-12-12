@@ -2,7 +2,7 @@
 
 # Mapping to OWASP Guidance
 
-This page links each risk area in this guide to the related entries in other OWASP projects — the Top 10, the API Security Top 10, Client-Side Security Risks, the CI/CD Security Risks, ASVS, and the Web Security Testing Guide — and to CWE. Standards bodies often call such a table a *crosswalk*.
+This page links each risk area in this guide to the related entries in other OWASP projects — the Top 10, the API Security Top 10, Client-Side Security Risks, the Top 10 CI/CD Security Risks, ASVS, and the Web Security Testing Guide — and to CWE. Standards bodies often call such a table a *crosswalk*.
 
 The two sides are not competing lists. The other projects classify vulnerabilities by **what kind** they are — access control, injection, SSRF. This guide classifies them by **where** they hide in a metaframework application. A single finding has both, so the tables let a reader start from either side: from a risk area to the requirements and tests that apply to it, or from a familiar OWASP category to the places in a metaframework application where it tends to occur. Topics this guide deliberately leaves to other projects are listed in [Covered elsewhere](covered-elsewhere.md).
 

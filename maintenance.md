@@ -6,7 +6,7 @@ Two properties of the evidence base need ongoing attention. Advisory records cha
 
 ## The check script
 
-`scripts/check-advisories.py` reports on all three. It reads every Markdown file, needs only the Python standard library, and changes nothing.
+`scripts/check-advisories.py` reports on both: identifiers and KEV listings by default, and links on request. It reads every Markdown file, needs only the Python standard library, and changes nothing.
 
 ```bash
 python3 scripts/check-advisories.py          # identifiers and KEV
@@ -72,7 +72,7 @@ The site loads no third-party fonts, scripts, or analytics. `site_url` in `mkdoc
 
 Monthly, or after any framework security release the project intends to cite:
 
-1. Run the script with `--links`, and `python3 scripts/build-docs.py --check`.
+1. Run `scripts/check-advisories.py --links` and `python3 scripts/build-docs.py --check`.
 2. Apply the identifier substitutions it reports.
 3. Review new advisories from the frameworks in scope. Cite each in the [references](references.md) section for its area, and add it to the [evidence ledger](data/evidence.toml) with a primary area, any secondary areas, and its framework family; `build-docs.py` fails until every cited advisory has an entry. Promote one into a risk area page only when it demonstrates a root cause the page does not yet evidence. An advisory that fits no area is recorded as `unclassified`, not forced into the nearest one; see [adding or changing an area](roadmap.md#adding-or-changing-an-area).
 4. Note any new KEV entry in the relevant risk area page, with its date.
@@ -97,6 +97,6 @@ Framework security channels, for advisories in scope:
 
 A vendor roundup post is worth citing alongside the individual advisories when it explains the relationship between several fixes. Record the date it was reviewed, since these posts are edited after publication.
 
-Watch the repository advisory lists directly, not only the GitHub Advisory Database. Quasar’s eleven July 2026 advisories reached the database as one record; Analog’s single critical SSRF advisory had not reached it at all. A framework whose advisories are mostly repository-hosted looks quiet from the database alone.
+Watch the repository advisory lists directly, not only the GitHub Advisory Database. Quasar's eleven July 2026 advisories reached the database as one record; Analog's single critical SSRF advisory had not reached it at all. A framework whose advisories are mostly repository-hosted looks quiet from the database alone.
 
-Two sweep hazards are worth stating once. Frameworks publish on very different rhythms — Next.js, Nuxt, and Quasar in coordinated roundups; Astro continuously; most of the smaller frameworks sporadically — so a monthly sweep needs a date range per source rather than a “since the last post” check. And package-name matching mismatches framework names: `@builder.io/qwik-city` and `@qwik.dev/router` are the same framework across a rename, and React Router advisories are filed against `react-router`, `@remix-run/*`, and `@react-router/*` interchangeably. Confirm which project an advisory concerns before citing it.
+Two sweep hazards are worth stating once. Frameworks publish on very different rhythms — Next.js, Nuxt, and Quasar in coordinated roundups; Astro continuously; most of the smaller frameworks sporadically — so a monthly sweep needs a date range per source rather than a "since the last post" check. And package-name matching mismatches framework names: `@builder.io/qwik-city` and `@qwik.dev/router` are the same framework across a rename, and React Router advisories are filed against `react-router`, `@remix-run/*`, and `@react-router/*` interchangeably. Confirm which project an advisory concerns before citing it.

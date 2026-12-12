@@ -13,7 +13,7 @@ environments. Any exposure beyond that — `--host`, a published port, a tunnel 
 authenticated, and a preview server never serves production traffic.
 """
 why = """
-An exposed development server serves source, environment, and secrets by design, some frameworks bind all \
+An exposed development server serves source, environment, and secrets by design. Some frameworks bind all \
 interfaces by default, and at least one framework now declares file reads through an exposed development server \
 outside its security policy.
 """
@@ -31,8 +31,8 @@ title = "Development control channels authenticate the peer, not request headers
 verify = """
 Devtools RPC, hot-reload sockets, inspectors, image tools, and AI-agent endpoints of the development server \
 reject requests from other origins and from DNS-rebound hostnames. Any "local only" decision rests on the \
-connecting peer address or a per-session token, not on `Origin`, `Referer`, `Sec-Fetch-Site`, or `Host`. Tested \
-from a page on another origin, and from a rebinding hostname, while the development server runs.
+connecting peer address or a per-session token, not on `Origin`, `Referer`, `Sec-Fetch-Site`, or `Host`. The test \
+runs from a page on another origin, and from a rebinding hostname, while the development server runs.
 """
 why = """
 Development servers add control endpoints that can run commands, write files, or describe the project, and \
@@ -57,7 +57,7 @@ keys and caches, are readable only by the developer.
 """
 why = """
 Development servers have served bundles with private runtime configuration and session secrets inlined, earlier \
-production output from the same project, and arbitrary files through plugin module ids, so any secret present in \
+production output from the same project, and arbitrary files through plugin module IDs, so any secret present in \
 the project directory should be assumed readable.
 """
 applies_to = ["development servers", "environment files", "runtime configuration", "build output"]
@@ -141,8 +141,8 @@ application.
 """
 why = """
 Framework advisories reach the Advisory Database days or weeks after publication, or not at all, and fixes have \
-repeatedly closed the reported case but not the class, leaving a version the inventory reports as patched \
-exploitable.
+repeatedly closed the reported case but not the class, leaving exploitable a version the inventory reports as \
+patched.
 """
 applies_to = ["framework dependencies", "deployment adapters"]
 checked_by = ["manual"]

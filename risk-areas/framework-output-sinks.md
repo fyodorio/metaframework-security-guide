@@ -6,7 +6,7 @@
 
 Component frameworks escape interpolated text by default, and application teams learn to rely on it. But a metaframework writes a great deal of markup on the application's behalf, outside ordinary component interpolation: the document shell, `<head>` and metadata tags, serialized state inside `<script>` elements, slot and island wrappers, dynamic element names, prerendered meta tags, redirects, links, and the client router that runs after hydration. Each of those is an output context with its own escaping rules, implemented by the framework.
 
-When the application passes request- or user-controlled data into one of those APIs — a title, a meta description, a slot name, a redirect target, a link `href`, a language code — it relies on the framework's escaping for that context. The advisory record shows that escaping failing in at least nine framework families, often in the documented, first-class API for the task. A sanitizing API's guarantee also does not always survive a second transport, such as an island render.
+When the application passes request- or user-controlled data into one of those APIs — a title, a meta description, a slot name, a redirect target, a link `href`, a language code — it relies on the framework's escaping for that context. The advisory record shows this escaping failing in at least nine framework families, often in the documented, first-class API for the task. A sanitizing API's guarantee also does not always survive a second transport, such as an island render.
 
 Generic injection that the application writes itself — SQL, commands, raw `innerHTML` — is covered by the [OWASP Top 10 Injection category and ASVS V1](../covered-elsewhere.md). This area covers the sinks the framework owns.
 

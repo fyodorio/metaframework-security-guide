@@ -69,7 +69,7 @@ checked_by = ["static", "manual"]        # static | config | runtime | manual
 asvs = ["8.2.1", "8.3.1"]                # ASVS 5.0.0 requirement ids
 wstg = ["WSTG-ATHZ-02"]
 cwe = [862]
-owasp = ["API5:2023"]                    # API Security Top 10 2023 ids
+owasp = ["API5:2023"]                    # API Security Top 10:2023 ids
 evidence = ["CVE-2026-46342"]            # linked in the documents, and assigned to this area in the ledger
 ```
 

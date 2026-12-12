@@ -28,7 +28,7 @@ evidence = ["CVE-2025-29927", "CVE-2026-44575", "CVE-2026-44573", "GHSA-2fxj-c3j
 id = "MFS-VARIANT-02"
 title = "Path rules match the canonical path the router serves"
 verify = """
-Path-based rules (middleware matchers, route rules, rewrites, proxy scopes, base-path stripping) are evaluated \
+Path-based rules — middleware matchers, route rules, rewrites, proxy scopes, base-path stripping — are evaluated \
 against the same canonical form the router resolves. Tests vary case, trailing slashes, percent-encoding and double \
 encoding, dot segments, backslashes, leading `//`, base-path prefixes without a separator, and locale prefixes, and \
 confirm each variant either reaches the rule or is rejected.
@@ -50,14 +50,14 @@ id = "MFS-VARIANT-03"
 title = "Request headers cannot change what is routed or rendered"
 verify = """
 Headers that a framework or deployment adapter uses internally to select a path, route, or rendering mode are \
-stripped or overwritten at the edge, and cannot be supplied by a client. Test with the internal header names \
+stripped or overwritten at the edge, and cannot be supplied by a client. Tests use the internal header names \
 documented in the framework's and adapter's advisories.
 """
 why = """
 Framework internals and adapters have read headers the application never declared, letting a client choose the \
 path being served and skip the middleware that guards it.
 """
-applies_to = ["deployment adapters", "middleware and proxies", "ISR and serverless functions"]
+applies_to = ["deployment adapters", "middleware and proxies", "incremental regeneration and serverless functions"]
 checked_by = ["config", "runtime"]
 asvs = ["4.1.3"]
 wstg = ["WSTG-ATHZ-02"]
