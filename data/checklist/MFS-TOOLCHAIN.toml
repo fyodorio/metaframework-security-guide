@@ -78,7 +78,9 @@ production mode.
 """
 why = """
 Development behavior is a mode of the same framework and build, switched by configuration and environment, so it \
-can ship without any code change.
+can ship without any code change. \
+This item covers the development behavior the production artifact still runs; MFS-EXPOSE-04 covers the \
+server source and build metadata it discloses.
 """
 applies_to = ["build configuration", "deployment artifacts"]
 checked_by = ["config", "runtime"]

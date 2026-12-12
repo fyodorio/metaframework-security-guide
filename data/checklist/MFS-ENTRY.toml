@@ -14,7 +14,9 @@ depend on which component imports the function or which page links to the endpoi
 """
 why = """
 Metaframeworks compile components and file conventions into public HTTP endpoints. A server action imported by one \
-admin component is still callable by anyone who can construct the request.
+admin component is still callable by anyone who can construct the request. \
+Whether a check placed in middleware or route rules covers every request variant of a route is \
+MFS-VARIANT-01.
 """
 applies_to = ["server functions and actions", "route handlers", "loaders", "server islands"]
 checked_by = ["static", "manual"]
@@ -172,7 +174,9 @@ production pipeline for every build target, bundler, and adapter in use, not onl
 configuration.
 """
 why = """
-Composition order in a composable pipeline has switched off a control with no error.
+Composition order in a composable pipeline has switched off a control with no error. \
+This item asks whether a control runs at all in the production pipeline; MFS-VARIANT-04 asks whether \
+the routing and authorization rules that do run reach the same decision on each production target.
 """
 applies_to = ["composable pipelines", "bundlers", "deployment adapters"]
 checked_by = ["config", "runtime"]
@@ -180,7 +184,7 @@ asvs = ["8.3.1"]
 wstg = []
 cwe = [284]
 owasp = []
-evidence = ["GHSA-8mv7-9c27-98vc"]
+evidence = ["CVE-2026-73423"]
 
 [[item]]
 id = "MFS-ENTRY-10"

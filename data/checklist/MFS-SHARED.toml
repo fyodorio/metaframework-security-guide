@@ -145,7 +145,7 @@ so one request changes behavior for all users until a restart.
 applies_to = ["form actions", "server functions and actions", "request parsers"]
 checked_by = ["static", "runtime"]
 asvs = ["15.3.6"]
-wstg = ["WSTG-INJT-19"]
+wstg = ["WSTG-INJT-15"]
 cwe = [1321]
 owasp = []
 evidence = ["GHSA-cvf2-p22x-xw37", "CVE-2026-32701"]

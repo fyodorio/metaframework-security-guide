@@ -6,6 +6,8 @@ Review checks for sites and applications built full-stack on metaframeworks. Eac
 
 Items are not ranked. Select them by the features your application uses, listed under *Applies to*.
 
+Each item belongs to the one area whose failure it tests, so an ASVS requirement can appear under several areas, and two items can inspect the same artifact or request for different failures. Where two items look alike, each names the other and states the difference; verify both.
+
 **Checked by** says how an item can be verified:
 
 - `static`: source code analysis can find it.
@@ -48,7 +50,7 @@ Background, failure modes, and evidence: [MFS-ENTRY](risk-areas/request-surface.
 
 Each server function or action, route handler, loader, API endpoint, server island, and page data function authenticates the caller and authorizes the operation inside the code that performs it. Authorization does not depend on which component imports the function or which page links to the endpoint.
 
-*Why it matters here:* Metaframeworks compile components and file conventions into public HTTP endpoints. A server action imported by one admin component is still callable by anyone who can construct the request.
+*Why it matters here:* Metaframeworks compile components and file conventions into public HTTP endpoints. A server action imported by one admin component is still callable by anyone who can construct the request. Whether a check placed in middleware or route rules covers every request variant of a route is MFS-VARIANT-01.
 
 - **Applies to:** server functions and actions, route handlers, loaders, server islands
 - **Checked by:** static, manual
@@ -170,13 +172,13 @@ The inventory of reachable server functions, routes, and handlers is generated f
 
 Origin checks, authentication middleware, and other request-level controls are confirmed to run in the assembled production pipeline for every build target, bundler, and adapter in use, not only in development or the default configuration.
 
-*Why it matters here:* Composition order in a composable pipeline has switched off a control with no error.
+*Why it matters here:* Composition order in a composable pipeline has switched off a control with no error. This item asks whether a control runs at all in the production pipeline; MFS-VARIANT-04 asks whether the routing and authorization rules that do run reach the same decision on each production target.
 
 - **Applies to:** composable pipelines, bundlers, deployment adapters
 - **Checked by:** config, runtime
 - **ASVS 5.0.0:** [8.3.1](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md)
 - **CWE:** [CWE-284](https://cwe.mitre.org/data/definitions/284.html "Improper Access Control")
-- **Evidence:** [GHSA-8mv7-9c27-98vc](https://github.com/advisories/GHSA-8mv7-9c27-98vc)
+- **Evidence:** [CVE-2026-73423](https://github.com/advisories/GHSA-8mv7-9c27-98vc)
 
 ### MFS-ENTRY-10
 
@@ -211,7 +213,7 @@ Background, failure modes, and evidence: [MFS-VARIANT](risk-areas/layer-disagree
 
 Authorization enforced in middleware, proxies, or route rules is repeated at the data access point. Tests send the same request through every alternate variant the framework produces for a route: data routes, prefetch and segment requests, RSC/Flight payloads, island renders, locale-prefixed and locale-less paths, and direct handler calls.
 
-*Why it matters here:* Frameworks serve one route through several internal transports, and middleware matching has repeatedly failed to cover all of them.
+*Why it matters here:* Frameworks serve one route through several internal transports, and middleware matching has repeatedly failed to cover all of them. The check at the data access point is the one MFS-ENTRY-01 requires; this item adds the tests that show a middleware or route-rule decision is not bypassed through another variant of the same route.
 
 - **Applies to:** middleware and proxies, route rules, data routes, prefetch and RSC requests, server islands
 - **Checked by:** static, runtime
@@ -257,7 +259,7 @@ Headers that a framework or deployment adapter uses internally to select a path,
 
 The tests for MFS-VARIANT-01 to 03 run against the production build, on each deployment target and operating system in use, behind the production proxy. Differences between development and production builds, bundlers, locale configurations, and filesystems are treated as findings.
 
-*Why it matters here:* Bundler choice, locale count, build mode, and the host filesystem have each decided whether a rule applied, so a rule verified in development says little about the deployed combination.
+*Why it matters here:* Bundler choice, locale count, build mode, and the host filesystem have each decided whether a rule applied, so a rule verified in development says little about the deployed combination. Whether a control is present in the production pipeline at all is MFS-ENTRY-09; this item assumes it is and tests whether it reaches the same decision there.
 
 - **Applies to:** bundlers, deployment adapters, i18n routing, self-hosted servers
 - **Checked by:** runtime
@@ -328,7 +330,7 @@ An unexpected error thrown during server rendering, in a loader, or in a server 
 
 The production deployment serves no server source, server source maps, server-function bodies, or build metadata. Client source maps are published only by deliberate decision. The framework version is within the patched range for its source-disclosure advisories.
 
-*Why it matters here:* A build option or a framework transport has published server code without any application code doing so, and server and client source live side by side in one project.
+*Why it matters here:* A build option or a framework transport has published server code without any application code doing so, and server and client source live side by side in one project. This item covers what the production artifact discloses; MFS-TOOLCHAIN-04 covers the development behavior it still runs.
 
 - **Applies to:** build configuration, server functions and actions, deployment artifacts
 - **Checked by:** config, runtime
@@ -581,7 +583,7 @@ Form, query, and JSON parsing in framework and application code rejects `__proto
 - **Applies to:** form actions, server functions and actions, request parsers
 - **Checked by:** static, runtime
 - **ASVS 5.0.0:** [15.3.6](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **WSTG:** [WSTG-INJT-19 Prototype Pollution](https://github.com/OWASP/wstg/blob/master/document/11-Injection/19-Prototype_Pollution.md)
+- **WSTG:** [WSTG-INJT-15 Prototype Pollution](https://github.com/OWASP/wstg/blob/master/document/11-Injection/15-Prototype_Pollution.md)
 - **CWE:** [CWE-1321](https://cwe.mitre.org/data/definitions/1321.html "Improperly Controlled Modification of Object Prototype Attributes")
 - **Evidence:** [GHSA-cvf2-p22x-xw37](https://github.com/QwikDev/qwik/security/advisories/GHSA-cvf2-p22x-xw37), [CVE-2026-32701](https://github.com/advisories/GHSA-whhv-gg5v-864r)
 
@@ -609,7 +611,7 @@ The application's public origin, and the proxies whose forwarding headers are tr
 - **Applies to:** deployment adapters, self-hosted servers, server functions and actions, error pages
 - **Checked by:** config, runtime
 - **ASVS 5.0.0:** [4.1.3](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x13-V4-API-and-Web-Service.md)
-- **WSTG:** [WSTG-INJT-14 Host Header Injection](https://github.com/OWASP/wstg/blob/master/document/11-Injection/14-Host_Header_Injection.md)
+- **WSTG:** [WSTG-INJT-21 Host Header Injection](https://github.com/OWASP/wstg/blob/master/document/11-Injection/21-Host_Header_Injection.md)
 - **API Security Top 10:** [API7:2023 Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
 - **CWE:** [CWE-918](https://cwe.mitre.org/data/definitions/918.html "Server-Side Request Forgery")
 - **Evidence:** [CVE-2024-34351](https://github.com/advisories/GHSA-fr5h-rqp8-mj6g), [CVE-2026-64649](https://github.com/advisories/GHSA-89xv-2m56-2m9x), [CVE-2026-25545](https://github.com/advisories/GHSA-qq67-mvv5-fw3g), [GHSA-m8p5-r7qv-cx4c](https://github.com/withastro/astro/security/advisories/GHSA-m8p5-r7qv-cx4c), [CVE-2025-31137](https://github.com/advisories/GHSA-4q56-crqp-v477), [GHSA-666v-h3xv-69cv](https://github.com/QwikDev/qwik/security/advisories/GHSA-666v-h3xv-69cv)
@@ -625,7 +627,7 @@ Image optimizers, icon and font fetchers, prerender crawlers, and realtime trans
 - **Applies to:** image optimization, icon and font fetching, prerendering, realtime transports
 - **Checked by:** config, runtime
 - **ASVS 5.0.0:** [1.3.6](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md), [13.2.4](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md)
-- **WSTG:** [WSTG-INJT-16 Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/16-Server-Side_Request_Forgery.md)
+- **WSTG:** [WSTG-INJT-23 Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/23-Server-Side_Request_Forgery.md)
 - **API Security Top 10:** [API7:2023 Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
 - **CWE:** [CWE-918](https://cwe.mitre.org/data/definitions/918.html "Server-Side Request Forgery")
 - **Evidence:** [CVE-2024-42352](https://github.com/advisories/GHSA-cxgv-px37-4mp2), [CVE-2026-94483](https://github.com/advisories/GHSA-cjq9-62q9-8jv4), [CVE-2026-102983](https://github.com/advisories/GHSA-4233-jc72-56c5), [GHSA-c335-jqf9-8wmc](https://github.com/withastro/astro/security/advisories/GHSA-c335-jqf9-8wmc), [GHSA-8mxp-f253-7mw4](https://github.com/redwoodjs/sdk/security/advisories/GHSA-8mxp-f253-7mw4)
@@ -641,7 +643,7 @@ Fetches the framework and application make on the server — self-fetches during
 - **Applies to:** prerendering, self-fetches, server functions and actions
 - **Checked by:** static, runtime
 - **ASVS 5.0.0:** [15.3.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x24-V15-Secure-Coding-and-Architecture.md)
-- **WSTG:** [WSTG-INJT-16 Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/16-Server-Side_Request_Forgery.md)
+- **WSTG:** [WSTG-INJT-23 Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/23-Server-Side_Request_Forgery.md)
 - **API Security Top 10:** [API7:2023 Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
 - **CWE:** [CWE-918](https://cwe.mitre.org/data/definitions/918.html "Server-Side Request Forgery")
 - **Evidence:** [GHSA-prjg-x2qj-wj3g](https://github.com/sveltejs/kit/security/advisories/GHSA-prjg-x2qj-wj3g), [CVE-2025-67647](https://github.com/advisories/GHSA-j62c-4x62-9r35)
@@ -657,7 +659,7 @@ No rewrite, proxy rule, middleware, or handler builds a destination host from re
 - **Applies to:** rewrites, proxy route rules, generated middleware
 - **Checked by:** static, config
 - **ASVS 5.0.0:** [1.3.6](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x10-V1-Encoding-and-Sanitization.md)
-- **WSTG:** [WSTG-INJT-16 Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/16-Server-Side_Request_Forgery.md)
+- **WSTG:** [WSTG-INJT-23 Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/23-Server-Side_Request_Forgery.md)
 - **API Security Top 10:** [API7:2023 Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
 - **CWE:** [CWE-441](https://cwe.mitre.org/data/definitions/441.html "Unintended Proxy or Intermediary"), [CWE-918](https://cwe.mitre.org/data/definitions/918.html "Server-Side Request Forgery")
 - **Evidence:** [CVE-2026-64645](https://github.com/advisories/GHSA-p9j2-gv94-2wf4), [GHSA-q7p4-cm8g-969j](https://github.com/analogjs/analog/security/advisories/GHSA-q7p4-cm8g-969j), [GHSA-rhhp-7488-3qwf](https://github.com/nitrojs/nitro/security/advisories/GHSA-rhhp-7488-3qwf)
@@ -673,7 +675,7 @@ Every redirect issued from request-influenced input — redirect helpers, form-a
 - **Applies to:** redirect helpers, route rules, form actions, loaders
 - **Checked by:** runtime, static
 - **ASVS 5.0.0:** [3.7.2](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md)
-- **WSTG:** [WSTG-INJT-21 Server-side URL Redirect](https://github.com/OWASP/wstg/blob/master/document/11-Injection/21-Server-side_URL_Redirect.md), [WSTG-CLNT-04 Client-side URL Redirect](https://github.com/OWASP/wstg/blob/master/document/15-Client-side/04-Client-side_URL_Redirect.md)
+- **WSTG:** [WSTG-INJT-24 Server-side URL Redirect](https://github.com/OWASP/wstg/blob/master/document/11-Injection/24-Server-side_URL_Redirect.md), [WSTG-CLNT-04 Client-side URL Redirect](https://github.com/OWASP/wstg/blob/master/document/15-Client-side/04-Client-side_URL_Redirect.md)
 - **CWE:** [CWE-601](https://cwe.mitre.org/data/definitions/601.html "URL Redirection to Untrusted Site")
 - **Evidence:** [GHSA-86w3-6rh7-mmxq](https://github.com/QwikDev/qwik/security/advisories/GHSA-86w3-6rh7-mmxq), [GHSA-p4h3-4h99-9665](https://github.com/nuxt/nuxt/security/advisories/GHSA-p4h3-4h99-9665), [GHSA-pqxc-r4h5-jc95](https://github.com/nitrojs/nitro/security/advisories/GHSA-pqxc-r4h5-jc95), [CVE-2026-114060](https://github.com/advisories/GHSA-pfhg-q3qv-9q6r), [CVE-2026-53669](https://github.com/advisories/GHSA-wrjc-x8rr-h8h6), [CVE-2026-139997](https://github.com/advisories/GHSA-7m2v-44vx-v55w), [CVE-2026-49456](https://github.com/advisories/GHSA-43fc-v873-qw85)
 
@@ -688,7 +690,7 @@ Processes that serve requests cannot reach cloud metadata endpoints or link-loca
 - **Applies to:** self-hosted servers, containers, serverless functions
 - **Checked by:** config, runtime
 - **ASVS 5.0.0:** [13.2.5](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x22-V13-Configuration.md)
-- **WSTG:** [WSTG-INJT-16 Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/16-Server-Side_Request_Forgery.md), [WSTG-CLNT-19 DNS Rebinding](https://github.com/OWASP/wstg/blob/master/document/15-Client-side/19-DNS_Rebinding.md)
+- **WSTG:** [WSTG-INJT-23 Server-Side Request Forgery](https://github.com/OWASP/wstg/blob/master/document/11-Injection/23-Server-Side_Request_Forgery.md), [WSTG-CLNT-19 DNS Rebinding](https://github.com/OWASP/wstg/blob/master/document/15-Client-side/19-DNS_Rebinding.md)
 - **API Security Top 10:** [API7:2023 Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
 - **CWE:** [CWE-918](https://cwe.mitre.org/data/definitions/918.html "Server-Side Request Forgery")
 - **Evidence:** [CVE-2026-94483](https://github.com/advisories/GHSA-cjq9-62q9-8jv4)
@@ -760,7 +762,7 @@ Environment files, runtime configuration, and credentials available to developme
 
 The production artifact for each deployment target is inspected. It contains no devtools, test or debug routes, test-mode handlers, verbose error pages, or development file routes, and the deployed server starts in production mode.
 
-*Why it matters here:* Development behavior is a mode of the same framework and build, switched by configuration and environment, so it can ship without any code change.
+*Why it matters here:* Development behavior is a mode of the same framework and build, switched by configuration and environment, so it can ship without any code change. This item covers the development behavior the production artifact still runs; MFS-EXPOSE-04 covers the server source and build metadata it discloses.
 
 - **Applies to:** build configuration, deployment artifacts
 - **Checked by:** config, runtime

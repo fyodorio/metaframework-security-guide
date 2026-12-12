@@ -109,8 +109,9 @@ CICD = {
 }
 # WSTG test ids used by this guide: (name, file in github.com/OWASP/wstg master/document/).
 # Add an entry, checked against the file's own identifier and heading, before citing a new test.
-# Master renumbers tests: in December 2026 the XSS tests moved to WSTG-CLNT-01 and WSTG-INJT-01,
-# -02, -16 and -18 were reassigned, so re-check every id here, not only the links, each release.
+# Master renumbers tests: in December 2026 the XSS tests moved to WSTG-CLNT-01 and the Injection
+# chapter was reorganized, reassigning most WSTG-INJT ids, so re-check every id here, not only the
+# links, each release.
 WSTG = {
     "WSTG-ATHZ-02": ("Bypassing Authorization Schema", "09-Authorization/02-Bypassing_Authorization_Schema.md"),
     "WSTG-ATHZ-03": ("Privilege Escalation", "09-Authorization/03-Privilege_Escalation.md"),
@@ -125,10 +126,10 @@ WSTG = {
     "WSTG-CONF-11": ("Path Confusion", "06-Configuration_and_Deployment_Management/11-Path_Confusion.md"),
     "WSTG-CONF-14": ("Web Cache Poisoning", "06-Configuration_and_Deployment_Management/14-Web_Cache_Poisoning.md"),
     "WSTG-ERRH-01": ("Improper Error Handling", "12-Error_Handling/01-Improper_Error_Handling.md"),
-    "WSTG-INJT-14": ("Host Header Injection", "11-Injection/14-Host_Header_Injection.md"),
-    "WSTG-INJT-16": ("Server-Side Request Forgery", "11-Injection/16-Server-Side_Request_Forgery.md"),
-    "WSTG-INJT-19": ("Prototype Pollution", "11-Injection/19-Prototype_Pollution.md"),
-    "WSTG-INJT-21": ("Server-side URL Redirect", "11-Injection/21-Server-side_URL_Redirect.md"),
+    "WSTG-INJT-15": ("Prototype Pollution", "11-Injection/15-Prototype_Pollution.md"),
+    "WSTG-INJT-21": ("Host Header Injection", "11-Injection/21-Host_Header_Injection.md"),
+    "WSTG-INJT-23": ("Server-Side Request Forgery", "11-Injection/23-Server-Side_Request_Forgery.md"),
+    "WSTG-INJT-24": ("Server-side URL Redirect", "11-Injection/24-Server-side_URL_Redirect.md"),
     "WSTG-SESS-05": ("Cross Site Request Forgery", "10-Session_Management/05-Cross_Site_Request_Forgery.md"),
 }
 ASVS_VERSION = "5.0.0"
@@ -502,6 +503,10 @@ def render_checklist(model: dict) -> str:
         "use these items to find the framework-specific places they must hold.",
         "",
         "Items are not ranked. Select them by the features your application uses, listed under *Applies to*.",
+        "",
+        "Each item belongs to the one area whose failure it tests, so an ASVS requirement can appear under several "
+        "areas, and two items can inspect the same artifact or request for different failures. Where two items look "
+        "alike, each names the other and states the difference; verify both.",
         "",
         "**Checked by** says how an item can be verified:",
         "",

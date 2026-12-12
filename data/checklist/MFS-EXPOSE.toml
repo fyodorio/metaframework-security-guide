@@ -78,7 +78,9 @@ patched range for its source-disclosure advisories.
 """
 why = """
 A build option or a framework transport has published server code without any application code doing so, and \
-server and client source live side by side in one project.
+server and client source live side by side in one project. \
+This item covers what the production artifact discloses; MFS-TOOLCHAIN-04 covers the development \
+behavior it still runs.
 """
 applies_to = ["build configuration", "server functions and actions", "deployment artifacts"]
 checked_by = ["config", "runtime"]

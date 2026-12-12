@@ -27,7 +27,7 @@ The checklist, mapping, and ledger are [structured data](data/README.md), so too
 
 This is guidance and a starting point for a risk-based application security program — not a standard, a ranking, or a replacement for ASVS, the OWASP Top 10 lists, or framework-specific guidance.
 
-The project is in active development. Gathering practitioner evidence and public review are planned in the [roadmap](roadmap.md).
+The project is actively maintained. Gathering practitioner evidence and public review are planned in the [roadmap](roadmap.md).
 
 ## Read and participate
 

@@ -14,7 +14,7 @@ The guide narrows existing OWASP guidance to those places — principally the [A
 
 ## Status and intended use
 
-This is a research-backed draft, not a quantified prevalence study, a ranking, or a standard. The risk areas below are unordered.
+This is a research-backed guide, not a quantified prevalence study, a ranking, or a standard. The risk areas below are unordered.
 
 The cited evidence is not distributed evenly across them, and the imbalance is partly a property of the ecosystem rather than of this document. Next.js, Nuxt, Astro, React Router, and SvelteKit publish advisories at a high rate; several actively developed frameworks have published none. An area evidenced only from one framework is a weaker claim than one evidenced across framework families, so the [references](references.md#scope-note-on-frameworks-cited) record which frameworks are in scope, which are excluded, and why.
 
@@ -50,7 +50,7 @@ Identifiers use the prefix `MFS` (MetaFramework Security) and are stable names, 
 
 ## Reading the evidence
 
-Each risk area page cites a few [CVE](https://www.cve.org)/[GHSA](https://github.com/advisories) advisories per pattern as representative evidence; the full list is in the [references](references.md), and the [evidence ledger](data/evidence.toml) assigns each one to an area. The advisories show why an area matters. They are not complete use-case scenarios: an advisory documents a particular affected version and preconditions, while a scenario should demonstrate the reusable application-level misuse or attack path. Future revisions can add explicit attack scenarios alongside the evidence.
+Each risk area page cites a few [CVE](https://www.cve.org)/[GHSA](https://github.com/advisories) advisories per pattern as representative evidence; the full list is in the [references](references.md), and the [evidence ledger](data/evidence.toml) assigns each one to an area. The advisories show why an area matters. They are not complete use-case scenarios: an advisory documents a particular affected version and preconditions, while a scenario should demonstrate the reusable application-level misuse or attack path.
 
 An entry cited by GHSA identifier alone simply has no CVE assigned, which is an administrative state rather than a judgement about its severity or exploitability. The evidence lists are also not ordered or filtered by observed exploitation; see [citing advisories](references.md#citing-advisories) for the convention and the sources to consult for that question.
 

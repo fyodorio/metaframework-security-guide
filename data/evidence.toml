@@ -19,7 +19,7 @@
 "GHSA-9m65-766c-r333" = { area = "MFS-ENTRY", fw = "tanstack" }
 "CVE-2026-128119" = { area = "MFS-ENTRY", fw = "sveltekit" }
 "GHSA-p442-5rpj-jqg7" = { area = "MFS-ENTRY", fw = "sveltekit" }
-"GHSA-8mv7-9c27-98vc" = { area = "MFS-ENTRY", fw = "astro" }
+"CVE-2026-73423" = { area = "MFS-ENTRY", fw = "astro" }
 "CVE-2026-64643" = { area = "MFS-ENTRY", also = ["MFS-EXPOSE"], fw = "next" }
 "CVE-2026-94485" = { area = "MFS-ENTRY", fw = "next" }
 "CVE-2026-71320" = { area = "MFS-ENTRY", also = ["MFS-SINK"], fw = "nuxt" }
@@ -265,7 +265,7 @@
 
 # --- not evidence for an area -------------------------------------------------------
 "CVE-2026-22817" = { area = "elsewhere", ref = "ASVS 5.0 V9 Self-contained Tokens", fw = "hono" }
-"GHSA-3r53-75j5-3g7j" = { area = "context", fw = "quasar" }
+"CVE-2026-73647" = { area = "context", fw = "quasar" }
 "GHSA-qgrf-j65m-5hh8" = { area = "context", fw = "quasar" }
 "CVE-2025-27109" = { area = "context", fw = "solid" }
 "GHSA-gfrr-jxvv-jprj" = { area = "excluded", fw = "quasar" }
